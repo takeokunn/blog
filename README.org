@@ -24,7 +24,6 @@ Org で書いた技術記事、メモ、発表資料を管理するリポジト�
 | ノートのグラフ | https://www.takeokunn.org/graph |
 | Zenn | https://zenn.dev/takeokunn |
 | dev.to | https://dev.to/takeokunn |
-| 記事とスライドの資料 | https://www.takeokunn.org/pdf |
 
 ** CI と Deploy
 

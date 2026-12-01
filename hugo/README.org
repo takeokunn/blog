@@ -56,16 +56,20 @@ nix develop --command bash -c "textlint 'org/**/*.org'"
 
 * ビルド
 
-Hugo のサイトをビルドするには、リポジトリのルートから次を実行する。最初に [[https://github.com/takeokunn/hugo-take-theme][hugo-take-theme]] のサブモジュールを取得する。
+Hugo のサイトをビルドするには [[https://github.com/takeokunn/hugo-take-theme][hugo-take-theme]] のサブモジュールが必要である。リポジトリのルートから取得する。
 
 #+begin_src sh
-git submodule update --init --recursive
-cd hugo
-nix build '.?submodules=1#build-hugo'
+git submodule update --init --recursive hugo/themes/hugo-take-theme
+#+end_src
+
+テーマを取得したらリポジトリのルートから次を実行する。=path:= は作業ツリーを直接参照するため、未追跡の原稿もビルドに含まれる。Git 経由の =.?submodules=1= は Git が追跡するファイルを入力にする。
+
+#+begin_src sh
+nix build "path:$PWD/hugo#build-hugo"
 #+end_src
 
 記事の Org を Markdown に書き出した後、テーマの =scripts/ogp/render.py= で記事ごとの共有用画像を =static/ogp/= に生成する。
-Hugo が生成したサイトは =result/= に入る。
+テーマのサブモジュールが空だと、このスクリプトを実行できない。Hugo が生成したサイトはリポジトリのルートの =result/= に入る。
 
 Org-roam のグラフはテーマを取得せずにビルドできる。リポジトリのルートから次を実行する。
 

@@ -9,6 +9,7 @@
 | 記事 | =org/articles/= | =public/articles/= |
 | 本の章 | =org/books/<本の slug>/= | =public/books/<本の slug>/= |
 
+記事のファイル名は =YYYYMMDDHHMMSS.org= の形で書く。原稿例は =org/articles/20251124235900.org= にある。
 記事の =#+GFM_TAGS:= にタグを空白区切りで書く。
 =#+GFM_CUSTOM_FRONT_MATTER:= は =:emoji=、=:type=、=:published= など Zenn 固有の項目に使い、項目ごとに行を分ける。
 
@@ -26,7 +27,10 @@
 
 [[file:.gitignore][=.gitignore=]] は =public/= を原則として除外する。
 =public/articles/= にある Markdown のうち、=.gitignore= で個別に許可したファイルを Git で追跡する。Org で管理する前に Zenn から取り出した記事である。
-これらは Markdown のまま編集する。本の設定、表紙、画像も =public/= に保持し、書き出した Markdown と一緒にビルド成果物に含める。
+これらは Markdown のまま編集する。
+
+新しい本を追加するときは =.gitignore= で本のディレクトリを許可し、その配下を除外する。続けて =config.yaml= を個別に許可し、表紙を使う場合は =cover.png= も許可する。
+設定と表紙を置くだけでは Git が追跡しない。Deploy はチェックアウトした =public/= を使うため、これらのファイルが成果物に入らない。
 
 * ビルドと公開
 

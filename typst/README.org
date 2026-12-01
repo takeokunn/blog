@@ -18,7 +18,7 @@ talk テーマの原稿の書き方は [[file:themes/talk/README.md][テーマ�
 3. [[file:../.github/workflows/main.yml][Deploy の =build-typst= ジョブ]]にビルドとコピーの手順を追加する。公開する PDF や HTML を =typst/public/pdf/= に集める。
 4. この README の公開一覧にパッケージ名と公開 URL を追加する。
 
-リポジトリのルートから次を実行する。パッケージ名を追加した資料に差し替え、ルートの =result/= にある成果物を確認する。
+コマンドの =example-slide= を追加したパッケージ名に置き換え、リポジトリのルートから実行する。成果物はルートの =result/= で確認する。
 
 #+begin_src sh
 nix build "path:$PWD/typst#example-slide"
