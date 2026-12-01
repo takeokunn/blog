@@ -44,7 +44,7 @@ Each subdirectory contains:
 - [[https://gohugo.io/][Hugo]] - Static site generator
 - [[https://ox-hugo.scripter.co/][ox-hugo]] - org-mode to Hugo markdown
 - [[https://github.com/tani/org-roam-ui-lite][org-roam-ui-lite]] - Interactive graph visualization
-- [[https://github.com/Ladicle/tcardgen][tcardgen]] - OGP image generation
+- [[https://python-pillow.org/][Pillow]] and [[https://github.com/google/budoux][BudouX]] - OGP image generation (the theme's =scripts/ogp/render.py=)
 - [[https://github.com/takeokunn/hugo-take-theme][hugo-take-theme]] - Custom theme
 
 *** Zenn

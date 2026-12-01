@@ -36,6 +36,20 @@
             }
         );
 
+        # OGP タイトルを文節で改行するため。nixpkgs に無いのでここで包む。
+        budoux = pkgs.python3Packages.buildPythonPackage rec {
+          pname = "budoux";
+          version = "0.10.4";
+          pyproject = true;
+          src = pkgs.fetchPypi {
+            inherit pname version;
+            hash = "sha256-rivBrREVIprbGaqLPkXYodQ8aYvCSgmcygYn5/uZsPc=";
+          };
+          build-system = [ pkgs.python3Packages.setuptools ];
+          doCheck = false;
+          pythonImportsCheck = [ "budoux" ];
+        };
+
         textlintrc = (pkgs.formats.json { }).generate "textlintrc" {
           plugins = {
             org = true;
@@ -96,8 +110,7 @@
                 hugo
                 # nixpkgs の Hugo は libsass を含まないため、テーマの SCSS には Dart Sass が要る
                 dart-sass
-                nur-pkgs.tcardgen
-                (python3.withPackages (ps: [ ps.pillow ]))
+                (python3.withPackages (ps: [ ps.pillow budoux ]))
                 (emacsPkg.pkgs.withPackages (epkgs: (with epkgs.melpaPackages; [ ox-hugo org-roam ])))
               ];
               buildPhase = ''
@@ -105,14 +118,13 @@
                 rm -fr org/private/
                 emacs --batch --load scripts/ox-roam.el --funcall export-org-roam-files
 
-                # tcardgen は Regular が無いと止まるため 4 書体を揃える。
-                # 背景画像はこのリポジトリの assets/ogp/tcard-template.png (cwd 基準) を使う。
+                # 記事ごとの OGP 画像を static/ogp/ に描く (デザインは theme の scripts/ogp/render.py)。
+                # 3 行に入らないタイトルは「…」で切り、--check で警告だけ出す。
                 ogp_theme=themes/hugo-take-theme/scripts/ogp
-                find content/posts -name '*.md' ! -name '_index.md' -print0 \
-                  | xargs -0 tcardgen --fontDir=${ogpFonts} --output=static/ogp --template=assets/ogp/tcard-template.png --config=$ogp_theme/tcardgen.config.yaml
-
-                # 3 行を超えるタイトルは警告として出力されるだけで、exit 0 で終わる。
-                python3 -I $ogp_theme/preview.py --fonts ${ogpFonts} --check content/posts
+                python3 -I $ogp_theme/render.py --fonts ${ogpFonts} --avatar static/icon.png \
+                  --site-config hugo.toml --check content/posts
+                python3 -I $ogp_theme/render.py --fonts ${ogpFonts} --avatar static/icon.png \
+                  --site-config hugo.toml --out static/ogp content/posts
 
                 env HUGO_ENVIRONMENT=production hugo --minify
               '';
