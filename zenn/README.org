@@ -23,6 +23,21 @@
 
 本の設定は =public/books/<本の slug>/config.yaml= に置く。表紙を使う本では同じディレクトリに =cover.png= を置く。
 
+* 新しい記事
+
+タイトルを決め、上記の日時形式で Org ファイルを作る。既存記事を参考にヘッダーを記入し、=:published= は =false= にする。
+プロパティドロワーの =:ID:= は次のコマンドで生成する大文字の UUID を使う。
+
+#+begin_src sh
+uuidgen | tr '[:lower:]' '[:upper:]'
+#+end_src
+
+作成したファイルを =zenn/= から個別に検査する。パスは実際のファイルに置き換える。
+
+#+begin_src sh
+nix develop --command textlint org/articles/YYYYMMDDHHMMSS.org
+#+end_src
+
 * Git で管理する公開ファイル
 
 [[file:.gitignore][=.gitignore=]] は =public/= を原則として除外する。

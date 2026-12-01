@@ -17,8 +17,23 @@
 | =structure= | 関連するノートの関係を整理するまとめ |
 | =private= | GPG で暗号化した非公開の下書き |
 
-非公開の下書きは =org/private/*.gpg= として置く。このディレクトリに平文を置かない。
+非公開の下書きは =org/private/*.gpg= として置く。復号せず、このディレクトリに平文を置かない。
 Hugo とグラフの両ビルドは Org-roam のデータベースを作る前に作業用のコピーから =org/private/= を削除する。
+
+* 新しい記事
+
+公開カテゴリ、タイトル、slug を決め、上記の形式で Org ファイルを作る。既存記事を参考にヘッダーを記入し、新規記事の =HUGO_DRAFT= は =true= にする。
+プロパティドロワーの =:ID:= は次のコマンドで生成する大文字の UUID を使う。
+
+#+begin_src sh
+uuidgen | tr '[:lower:]' '[:upper:]'
+#+end_src
+
+作成したファイルを =hugo/= から個別に検査する。パスは実際のファイルに置き換える。
+
+#+begin_src sh
+nix develop --command textlint org/fleeting/YYYYMMDDHHMMSS-slug.org
+#+end_src
 
 * Org のヘッダー
 

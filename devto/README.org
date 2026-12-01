@@ -19,6 +19,21 @@
 nix build "path:$PWD/devto#build-devto"
 #+end_src
 
+* 新しい記事
+
+タイトルと slug を決め、上記の日時形式で Org ファイルを作る。ファイル名には slug を使わず、=DEVTO_SLUG= に記入する。既存記事を参考にヘッダーを記入し、初回公開前は =DEVTO_ID= を付けない。
+プロパティドロワーの =:ID:= は次のコマンドで生成する大文字の UUID を使う。
+
+#+begin_src sh
+uuidgen | tr '[:lower:]' '[:upper:]'
+#+end_src
+
+作成したファイルを =devto/= から個別に検査する。パスは実際のファイルに置き換える。
+
+#+begin_src sh
+nix develop --command textlint articles/YYYYMMDDHHMMSS.org
+#+end_src
+
 * 公開した記事の ID
 
 Deploy は article-sync で dev.to に同期し、同期後のファイルを =devto= ブランチに出力する。
