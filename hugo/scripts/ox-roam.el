@@ -24,6 +24,18 @@
 
 (add-hook 'org-export-before-processing-functions #'collect-backlinks-string)
 
+(defun normalize-date-offset (_backend)
+  "Rewrite a #+DATE offset written as +0900 to +09:00 in the export copy.
+ox-hugo does not parse the offset without a colon and exports the date at
+midnight, dropping the time."
+  (save-excursion
+    (goto-char (point-min))
+    (let ((case-fold-search t))
+      (while (re-search-forward "^\\(#\\+date:[ \t]+[0-9-]+T[0-9:]+[+-][0-9][0-9]\\)\\([0-9][0-9]\\)[ \t]*$" nil t)
+        (replace-match "\\1:\\2" t)))))
+
+(add-hook 'org-export-before-processing-functions #'normalize-date-offset)
+
 (defun export-org-roam-files ()
   "Exports Org-Roam files to Hugo markdown."
   (interactive)
