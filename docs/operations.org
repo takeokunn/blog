@@ -1,5 +1,7 @@
 #+TITLE: 運用手順
 
+外部に影響する操作は実行前にユーザーの承認を得る。=gh workflow run= も実行のたびに承認を得る。作業者は =main= に直接 push せず、変更はプルリクエストで反映する。
+
 * Hugo テーマの自動更新
 
 [[file:../.github/workflows/update-theme.yml][Update theme]] が =hugo/themes/hugo-take-theme= のサブモジュールを更新する。
@@ -18,13 +20,15 @@
 
 #+begin_src sh
 gh workflow run update-theme.yml -R takeokunn/blog --ref main
+# 更新先を指定する場合
+# gh workflow run update-theme.yml -R takeokunn/blog --ref main -f theme_ref=<ref>
 #+end_src
 
 =main= の更新後に Deploy の起動だけが失敗した場合、テーマの更新先が変わっていなければ、Update theme を再実行しても Deploy は起動しない。「Deploy の復旧」のコマンドで Deploy を起動する。
 
 * Deploy の復旧
 
-Pages の成果物をアップロードした後に公開が失敗した場合は =gh run rerun --failed= を使わず、新しい Deploy を起動する。
+Deploy の rerun は行わず、新しい Deploy を起動する。
 同じ実行をやり直すと =github-pages= が再アップロードされ、=Multiple artifacts named "github-pages"= で公開が失敗することがある。
 
 新しい Deploy では dev.to の同期も実行される。起動前に、dev.to で公開済みの記事の Org 原稿を =main= で確認する。ID が未記入なら [[file:../devto/README.org::*公開した記事の ID][公開した記事の ID]] の手順で =DEVTO_ID= を記入し、=main= に反映する。ID がない記事は新規投稿として扱われる。
