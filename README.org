@@ -3,141 +3,31 @@
 
 [[https://deepwiki.com/takeokunn/blog][https://img.shields.io/badge/DeepWiki-takeokunn%2Fblog-blue.svg?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAyCAYAAAAnWDnqAAAAAXNSR0IArs4c6QAAA05JREFUaEPtmUtyEzEQhtWTQyQLHNak2AB7ZnyXZMEjXMGeK/AIi+QuHrMnbChYY7MIh8g01fJoopFb0uhhEqqcbWTp06/uv1saEDv4O3n3dV60RfP947Mm9/SQc0ICFQgzfc4CYZoTPAswgSJCCUJUnAAoRHOAUOcATwbmVLWdGoH//PB8mnKqScAhsD0kYP3j/Yt5LPQe2KvcXmGvRHcDnpxfL2zOYJ1mFwrryWTz0advv1Ut4CJgf5uhDuDj5eUcAUoahrdY/56ebRWeraTjMt/00Sh3UDtjgHtQNHwcRGOC98BJEAEymycmYcWwOprTgcB6VZ5JK5TAJ+fXGLBm3FDAmn6oPPjR4rKCAoJCal2eAiQp2x0vxTPB3ALO2CRkwmDy5WohzBDwSEFKRwPbknEggCPB/imwrycgxX2NzoMCHhPkDwqYMr9tRcP5qNrMZHkVnOjRMWwLCcr8ohBVb1OMjxLwGCvjTikrsBOiA6fNyCrm8V1rP93iVPpwaE+gO0SsWmPiXB+jikdf6SizrT5qKasx5j8ABbHpFTx+vFXp9EnYQmLx02h1QTTrl6eDqxLnGjporxl3NL3agEvXdT0WmEost648sQOYAeJS9Q7bfUVoMGnjo4AZdUMQku50McDcMWcBPvr0SzbTAFDfvJqwLzgxwATnCgnp4wDl6Aa+Ax283gghmj+vj7feE2KBBRMW3FzOpLOADl0Isb5587h/U4gGvkt5v60Z1VLG8BhYjbzRwyQZemwAd6cCR5/XFWLYZRIMpX39AR0tjaGGiGzLVyhse5C9RKC6ai42ppWPKiBagOvaYk8lO7DajerabOZP46Lby5wKjw1HCRx7p9sVMOWGzb/vA1hwiWc6jm3MvQDTogQkiqIhJV0nBQBTU+3okKCFDy9WwferkHjtxib7t3xIUQtHxnIwtx4mpg26/HfwVNVDb4oI9RHmx5WGelRVlrtiw43zboCLaxv46AZeB3IlTkwouebTr1y2NjSpHz68WNFjHvupy3q8TFn3Hos2IAk4Ju5dCo8B3wP7VPr/FGaKiG+T+v+TQqIrOqMTL1VdWV1DdmcbO8KXBz6esmYWYKPwDL5b5FA1a0hwapHiom0r/cKaoqr+27/XcrS5UwSMbQAAAABJRU5ErkJggg==]]
 
-** Overview
+Org で書いた技術記事、メモ、発表資料を管理するリポジトリ。
+ブログのノートは Org-roam で相互にリンクし、公開先に合わせて Nix flakes でビルドする。
 
-This is a [[https://en.wikipedia.org/wiki/Zettelkasten][Zettelkasten]]-style knowledge management system and technical blog.
+** ディレクトリ構成
 
-Notes are written in org-mode and managed with [[https://www.orgroam.com/][org-roam]], enabling bidirectional linking between notes.
+| ディレクトリ | 内容 |
+|--------------+------|
+| [[file:hugo/README.org][=hugo/=]] | ブログとノートのグラフ |
+| [[file:zenn/README.org][=zenn/=]] | Zenn の記事と本 |
+| [[file:devto/README.org][=devto/=]] | dev.to の記事 |
+| [[file:typst/README.org][=typst/=]] | Typst で組版する記事とスライド |
+| [[file:docs/operations.org][=docs/=]] | テーマ更新、Deploy の復旧、Nix の運用手順 |
 
-The content is then published to multiple platforms through various exporters:
+** 公開先
 
-- Main blog via [[https://ox-hugo.scripter.co/][ox-hugo]] + Hugo
-- Zenn.dev via [[https://github.com/conao3/ox-zenn][ox-zenn]]
-- dev.to via [[https://github.com/larstvei/ox-gfm][ox-gfm]]
-- PDF slides/articles via [[https://github.com/jmpunkt/ox-typst][ox-typst]] + Typst
+| 公開物 | URL |
+|--------+-----|
+| ブログ | https://www.takeokunn.org |
+| ノートのグラフ | https://www.takeokunn.org/graph |
+| Zenn | https://zenn.dev/takeokunn |
+| dev.to | https://dev.to/takeokunn |
+| 記事とスライドの資料 | https://www.takeokunn.org/pdf |
 
-All builds are reproducible using Nix flakes.
+** CI と Deploy
 
-** Architecture
-
-#+begin_src
-.
-├── hugo/      # Main blog (Hugo + ox-hugo + org-roam)
-├── zenn/      # Zenn.dev articles (ox-zenn)
-├── devto/     # dev.to articles (ox-gfm)
-└── typst/     # PDF slides/articles (Typst + ox-typst)
-#+end_src
-
-Each subdirectory contains:
-- =org/= - Source org-mode files
-- =flake.nix= - Build definition
-- =scripts/= - Export scripts for Emacs batch mode
-
-** Tech Stack
-*** Content Management
-
-- [[https://www.orgroam.com/][org-roam]] - Zettelkasten implementation for Emacs
-- org-mode - Plain text markup
-
-*** Hugo Blog
-
-- [[https://gohugo.io/][Hugo]] - Static site generator
-- [[https://ox-hugo.scripter.co/][ox-hugo]] - org-mode to Hugo markdown
-- [[https://github.com/tani/org-roam-ui-lite][org-roam-ui-lite]] - Interactive graph visualization
-- [[https://python-pillow.org/][Pillow]] and [[https://github.com/google/budoux][BudouX]] - OGP image generation (the theme's =scripts/ogp/render.py=)
-- [[https://github.com/takeokunn/hugo-take-theme][hugo-take-theme]] - Custom theme
-
-*** Zenn
-
-- [[https://github.com/conao3/ox-zenn.el][ox-zenn]] - org-mode to Zenn markdown
-
-*** dev.to
-
-- [[https://github.com/larstvei/ox-gfm][ox-gfm]] - org-mode to GitHub Flavored Markdown
-- [[https://github.com/calvinmclean/article-sync][article-sync]] - Article synchronization
-
-*** Typst
-
-- [[https://typst.app/][Typst]] - Modern typesetting system
-- [[https://github.com/jmpunkt/ox-typst][ox-typst]] - org-mode to Typst
-- [[https://github.com/polylux-typ/polylux][polylux]] - Presentation slides for Typst
-- [[https://github.com/Loewe1000/typstage][typstage]] - Animated HTML slides and PDF handouts for Typst (=typst/themes/talk=)
-
-*** Build & Lint
-
-- [[https://nixos.org/][Nix]] flakes - Reproducible builds
-- [[https://devenv.sh/][devenv]] - Development environment
-- [[https://textlint.org/][textlint]] - Text linting
-- [[https://github.com/secretlint/secretlint][secretlint]] - Secret detection
-
-** Published URLs
-
-| Platform   | URL                             |
-|------------+---------------------------------|
-| Main Blog  | https://www.takeokunn.org       |
-| Graph View | https://www.takeokunn.org/graph |
-| Zenn       | https://zenn.dev/takeokunn      |
-| dev.to     | https://dev.to/takeokunn        |
-| PDF slides | https://www.takeokunn.org/pdf   |
-
-** Build Commands
-*** Hugo
-#+begin_src console
-  $ cd hugo && nix build '.?submodules=1#build-hugo'
-#+end_src
-*** org-roam-ui-lite
-#+begin_src console
-  $ cd hugo && nix build .#build-org-roam-ui-lite
-#+end_src
-*** Zenn
-#+begin_src shell
-  $ cd zenn && nix build .#build-zenn
-#+end_src
-*** dev.to
-#+begin_src console
-  $ cd devto && nix build .#build-devto
-#+end_src
-*** Typst
-#+begin_src console
-  $ cd typst && nix build .#example-slide
-#+end_src
-
-Available Typst packages:
-
-- =example-slide= - [[https://www.takeokunn.org/pdf/example-slide.pdf][Example presentation]]
-- =example-slide-light-theme= - [[https://www.takeokunn.org/pdf/example-slide-light-theme.pdf][Light theme variant]]
-- =example-slide-talk-theme= - [[https://www.takeokunn.org/pdf/example-slide-talk-theme.html][Talk theme (animated HTML)]] / [[https://www.takeokunn.org/pdf/example-slide-talk-theme.pdf][PDF]]
-- =nix-meetup-3-my-nix-usecase= - [[https://www.takeokunn.org/pdf/nix-meetup-3-my-nix-usecase.pdf][Nix meetup presentation]]
-- =phperkaigi-2025-pamphlet= - [[https://www.takeokunn.org/pdf/phperkaigi-2025-pamphlet.pdf][PHPerKaigi 2025 article]]
-- =phperkaigi-2026-pamphlet= - [[https://www.takeokunn.org/pdf/phperkaigi-2026-pamphlet.pdf][PHPerKaigi 2026 article]]
-- =typst-presentation-practice= - [[https://www.takeokunn.org/pdf/typst-presentation-practice.pdf][Presentation practice]]
-
-** Theme
-
-Using [[https://github.com/takeokunn/hugo-take-theme][takeokunn/hugo-take-theme]].
-
-#+begin_src shell :results output none
-  git submodule update --remote --recursive
-#+end_src
-
-* テーマ自動更新
-
-テーマ =hugo-take-theme= はサブモジュールとして =hugo/themes/hugo-take-theme= に組み込まれている。従来は手動で =git submodule update --remote= を実行してコミットする必要があったが、[[file:.github/workflows/update-theme.yml][=.github/workflows/update-theme.yml=]] により自動化している。
-
-** 仕組み
-
-- 毎日 06:00 JST (=cron: "0 21 * * *"= / UTC 21:00) に =schedule= トリガーで起動する。
-- テーマ側リポジトリから =repository_dispatch= イベント (=event_type: theme-updated=) を送ることで、更新直後に即時同期もできる。
-- =workflow_dispatch= により手動実行も可能。
-
-ジョブは以下を行う。
-
-1. =submodules: true= でチェックアウトし、=git submodule update --remote hugo/themes/hugo-take-theme= でサブモジュールを最新化する。
-2. 差分がある場合のみ =github-actions[bot]= 名義で =build(theme): bump hugo-take-theme to <short-sha>= というメッセージでコミットし、=GITHUB_TOKEN= で =main= に push する。
-3. push 後に =gh workflow run main.yml --ref main= で Deploy ワークフローを明示的に起動する。
-
-3 が必要なのは、=GITHUB_TOKEN= による push は =on: push= ワークフローを起動しないという GitHub の再帰トリガー防止仕様のためである。=GITHUB_TOKEN= 経由の =workflow_dispatch= はこの制限の例外となるため、これで Deploy を確実に走らせられる。
-
-** 即時同期用の PAT (テーマ側リポジトリで設定)
-
-=repository_dispatch= による即時同期を使う場合、テーマ側リポジトリ ([[https://github.com/takeokunn/hugo-take-theme][takeokunn/hugo-take-theme]]) から本リポジトリへディスパッチを送るために =repo= スコープを持つ PAT (Personal Access Token) が必要になる。PAT はテーマ側リポジトリのシークレットとして保存し、その用途と設定方法はテーマ側リポジトリのドキュメントに記載する。=schedule= による毎日同期のみで十分な場合は PAT は不要。
+プルリクエストでは [[file:.github/workflows/ci.yml][CI]] が actionlint、Hugo・Zenn・dev.to の原稿の textlint、secretlint を実行する。
+[[file:.github/workflows/main.yml][Deploy]] は =main= への push または手動起動で始まり、CI が通った後に公開先ごとの成果物をビルドし、配信する。
+Hugo、グラフ、Typst の成果物は GitHub Pages にまとめて公開する。
