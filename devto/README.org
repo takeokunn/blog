@@ -1,0 +1,26 @@
+#+TITLE: dev.to の記事
+
+* 原稿のヘッダー
+
+記事の Org ファイルは =articles/= の直下に置き、ファイル名は =YYYYMMDDHHMMSS.org= の形で書く。原稿例は =articles/20251122000000.org= にある。
+[[file:scripts/ox-devto.el][書き出しスクリプト]]は =#+TITLE:= から出力ディレクトリ名を作り、そこに GFM の本文 =article.md= とメタデータの =article.json= を生成する。
+
+| ヘッダー | 内容 |
+|----------+------|
+| =#+TITLE:= | 記事の題名 |
+| =#+TAGS:= | カンマ区切りのタグ |
+| =#+DESCRIPTION:= | 記事の概要 |
+| =#+DEVTO_ID:= | dev.to が発行した数値の ID。公開済みの記事を更新するために使う |
+| =#+DEVTO_SLUG:= | dev.to 側の記事の slug |
+
+リポジトリのルートから次を実行すると、成果物はルートの =result/= に入る。
+
+#+begin_src sh
+nix build "path:$PWD/devto#build-devto"
+#+end_src
+
+* 公開した記事の ID
+
+Deploy は article-sync で dev.to に同期し、同期後のファイルを =devto= ブランチに出力する。
+初回の Deploy で記事を作成したら、=devto= ブランチで該当記事の =article.json= を開く。数値の =id= を元の Org ファイルの =#+DEVTO_ID:= に記入する。
+ID を原稿に残さないと、次の Deploy でも新規記事として処理され、実行のたびに重複投稿される。

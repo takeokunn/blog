@@ -1,0 +1,80 @@
+#+TITLE: Hugo ブログと Org-roam グラフ
+
+* 原稿の配置
+
+通常の記事は =org/<category>/YYYYMMDDHHMMSS-slug.org= に置く。ファイル名は 14 桁の日時、ハイフン、記事を識別する文字列（slug）の順に書く。
+たとえば =org/permanent/20231219122351-how_to_manage_blog_by_org_roam.org= はブログ運用の記事である。
+[[file:scripts/ox-roam.el][書き出しスクリプト]]は各公開カテゴリの直下にある =*.org= と =org/about.org= を対象にする。
+
+| カテゴリ | 用途 |
+|----------+------|
+| =fleeting= | 技術メモ |
+| =permanent= | 記事としてまとめた技術情報 |
+| =diary= | イベントの参加記 |
+| =poem= | 随筆や振り返り |
+| =literature= | 読書記録 |
+| =index= | ノートを探すための索引 |
+| =structure= | 関連するノートの関係を整理するまとめ |
+| =private= | GPG で暗号化した非公開の下書き |
+
+非公開の下書きは =org/private/*.gpg= として置く。このディレクトリに平文を置かない。
+Hugo とグラフの両ビルドは Org-roam のデータベースを作る前に作業用のコピーから =org/private/= を削除する。
+
+* Org のヘッダー
+
+通常の記事の先頭にファイルのプロパティドロワーを置き、続けて =#+項目名: 値= の形式でヘッダーを書く。
+既存の特殊ページには個別の設定がある。
+
+| 項目 | 内容 |
+|------+------|
+| =:ID:= | プロパティドロワーに置く Org-roam のノード ID |
+| =TITLE= | 記事の題名 |
+| =AUTHOR= | 著者 |
+| =DESCRIPTION= | 記事の概要 |
+| =DATE= | 公開日時。例は =2025-12-25T10:09:25+0900= |
+| =HUGO_BASE_DIR= | Hugo のルートへの相対パス。カテゴリ直下の記事では =../../= |
+| =HUGO_CATEGORIES= | カテゴリ名。例は =permanent= |
+| =HUGO_SECTION= | 出力先のセクション。例は =posts/permanent= |
+| =HUGO_TAGS= | 記事のタグ |
+| =HUGO_DRAFT= | 下書きとして扱うかどうか。公開記事では =false= |
+
+グラフのビルドは =hugo/= 全体から Org-roam のノードを探すため、この README に Org-roam の ID は付けない。
+
+画像は =static/images/= に置く。カテゴリ直下の記事からは =file:../../static/images/<画像名>= への相対リンクで参照する。
+
+* 表記と文章の lint
+
+[[file:flake.nix][開発シェル]]を起動するたびに =hugo/.textlintrc= が作り直される。Org プラグインとルールはこの設定から読み込まれる。
+prh の表記チェックは textlint の一部として実行する。表記規則は [[file:prh.yml][=prh.yml=]] と techbooster の辞書にある。
+
+リポジトリのルートから次を実行する。=org/diary/= と =org/poem/= は [[file:.textlintignore][=.textlintignore=]] で除外している。
+
+#+begin_src sh
+cd hugo
+nix develop --command bash -c "textlint 'org/**/*.org'"
+#+end_src
+
+* ビルド
+
+Hugo のサイトをビルドするには [[https://github.com/takeokunn/hugo-take-theme][hugo-take-theme]] のサブモジュールが必要である。リポジトリのルートから取得する。
+
+#+begin_src sh
+git submodule update --init --recursive hugo/themes/hugo-take-theme
+#+end_src
+
+テーマを取得したらリポジトリのルートから次を実行する。=path:= は作業ツリーを直接参照するため、未追跡の原稿もビルドに含まれる。Git 経由の =.?submodules=1= は Git が追跡するファイルを入力にする。
+
+#+begin_src sh
+nix build "path:$PWD/hugo#build-hugo"
+#+end_src
+
+記事の Org を Markdown に書き出した後、テーマの =scripts/ogp/render.py= で記事ごとの共有用画像を =static/ogp/= に生成する。
+テーマのサブモジュールが空だと、このスクリプトを実行できない。Hugo が生成したサイトはリポジトリのルートの =result/= に入る。
+
+Org-roam のグラフはテーマを取得せずにビルドできる。リポジトリのルートから次を実行する。
+
+#+begin_src sh
+nix build "path:$PWD/hugo#build-org-roam-ui-lite"
+#+end_src
+
+Org-roam のデータベースから org-roam-ui-lite がグラフのファイルを書き出し、=result/= に格納する。
