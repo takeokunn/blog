@@ -1,0 +1,43 @@
+#+TITLE: 運用手順
+
+* Hugo テーマの自動更新
+
+[[file:../.github/workflows/update-theme.yml][Update theme]] が =hugo/themes/hugo-take-theme= のサブモジュールを更新する。
+毎日 06:00 JST（21:00 UTC）に起動し、=theme-updated= の =repository_dispatch= を受けた場合にも起動する。
+既定の更新先はテーマ側の =main= で、手動実行では =theme_ref= で別のコミットや参照を指定できる。
+
+1. サブモジュールが指しているコミットと更新先のコミットを比較する。一致すれば終了する。
+2. 異なる場合は GitHub REST API でサブモジュールの参照を更新するコミットを作り、署名が検証済みであることを確かめる。
+3. =main= を fast-forward で進め、Deploy を新規に起動する。ワークフローのトークンによる参照の更新では push をトリガーにした Deploy が始まらないため、手動起動と同じイベントを発行する。
+
+手動で更新するには次を実行する。=dry_run= を有効にするには =-f dry_run=true= を加える。この指定では差分がある場合にだけコミットを作って署名を確認する。=main= の更新と Deploy の起動は省く。
+
+#+begin_src sh
+gh workflow run update-theme.yml -R takeokunn/blog --ref main
+#+end_src
+
+=main= の更新後に Deploy の起動だけが失敗した場合、テーマの更新先が変わっていなければ、Update theme を再実行しても Deploy は起動しない。「Deploy の復旧」のコマンドで Deploy を起動する。
+
+* Deploy の復旧
+
+Pages の公開が =Multiple artifacts named "github-pages"= で失敗した場合、同じ実行を =gh run rerun --failed= でやり直しても、同名の成果物が残るため復旧できない。
+次のコマンドで =main= の先頭から新しい Deploy を起動し、=Deploy to GitHub Pages= の結果を確認する。
+
+#+begin_src sh
+gh workflow run main.yml -R takeokunn/blog --ref main
+#+end_src
+
+* main の署名ルール
+
+[[https://github.com/takeokunn/blog/rules/5163399][main の ruleset]] は、GitHub が署名を検証できるコミットを要求する。
+非 fast-forward の更新も拒否する。
+
+* worktree での flake 更新
+
+worktree から flake の入力を更新するときは =--flake= に =path:= から始まる参照を渡す。
+Git 経由の参照で worktree の置き場所をたどると、未追跡のパスとして Nix が処理を止めることがある。
+たとえばリポジトリのルートから Typst の入力を更新するには次を実行する。
+
+#+begin_src sh
+nix flake update --flake "path:$PWD/typst"
+#+end_src

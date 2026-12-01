@@ -1,0 +1,42 @@
+#+TITLE: Zenn の記事と本
+
+* 原稿と公開ファイル
+
+[[file:scripts/ox-zenn.el][書き出しスクリプト]]は ox-zenn を使い、以下の Org 原稿を Markdown に変換する。
+
+| 原稿 | 保存先 | 書き出し先 |
+|------+--------+------------|
+| 記事 | =org/articles/= | =public/articles/= |
+| 本の章 | =org/books/<本の slug>/= | =public/books/<本の slug>/= |
+
+記事の =#+GFM_TAGS:= にタグを空白区切りで書く。
+=#+GFM_CUSTOM_FRONT_MATTER:= は =:emoji=、=:type=、=:published= など Zenn 固有の項目に使い、項目ごとに行を分ける。
+
+#+begin_src org
+,#+TITLE: 記事の題名
+,#+GFM_TAGS: emacs orgmode
+,#+GFM_CUSTOM_FRONT_MATTER: :emoji 📝
+,#+GFM_CUSTOM_FRONT_MATTER: :type tech
+,#+GFM_CUSTOM_FRONT_MATTER: :published false
+#+end_src
+
+本の設定は =public/books/<本の slug>/config.yaml= に置く。表紙を使う本では同じディレクトリに =cover.png= を置く。
+
+* Git で管理する公開ファイル
+
+[[file:.gitignore][=.gitignore=]] は =public/= を原則として除外する。
+=public/articles/= にある Markdown のうち、=.gitignore= で個別に許可したファイルを Git で追跡する。Org で管理する前に Zenn から取り出した記事である。
+これらは Markdown のまま編集する。本の設定、表紙、画像も =public/= に保持し、書き出した Markdown と一緒にビルド成果物に含める。
+
+* ビルドと公開
+
+リポジトリのルートから次を実行する。成果物はルートの =result/= に入る。
+
+#+begin_src sh
+nix build "path:$PWD/zenn#build-zenn"
+#+end_src
+
+生成された Markdown には Nix の一時ビルドパスや Org が割り当てたアンカー ID が入ることがある。
+同じ原稿からビルドしても、Markdown の内容がバイト単位で一致するとは限らない。
+
+Deploy は成果物を =zenn= ブランチに配置する。そのブランチを Zenn の GitHub 連携で公開する。

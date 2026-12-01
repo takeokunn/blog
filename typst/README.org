@@ -1,0 +1,38 @@
+#+TITLE: Typst の記事とスライド
+
+* 原稿とビルド
+
+記事もスライドも原稿は =org/<slug>/article.org= に置く。記事は ox-typst で書き出し、スライドは [[file:scripts/ox-typst.el][スライド用の書き出し処理]]を使う。
+
+| ビルダー | 用途 | 成果物 |
+|----------+------+--------|
+| =buildTypstProject= | 記事と polylux のスライド。=type= で =article= または =slide= を指定する | PDF と PDFPC |
+| =buildTalkDeck= | typstage を使う talk テーマのスライド | 配布用 PDF と発表用 HTML |
+
+talk テーマの原稿の書き方は [[file:themes/talk/README.md][テーマの README]] を参照する。
+
+* 公開する資料の追加
+
+1. =org/<slug>/article.org= に原稿を作り、必要な画像や =references.bib= を同じディレクトリに置く。
+2. [[file:flake.nix][=flake.nix=]] の =packages= にパッケージを追加し、原稿に合うビルダーを選ぶ。
+3. [[file:../.github/workflows/main.yml][Deploy の =build-typst= ジョブ]]にビルドとコピーの手順を追加する。公開する PDF や HTML を =typst/public/pdf/= に集める。
+4. この README の公開一覧にパッケージ名と公開 URL を追加する。
+
+リポジトリのルートから次を実行する。パッケージ名を追加した資料に差し替え、ルートの =result/= にある成果物を確認する。
+
+#+begin_src sh
+nix build "path:$PWD/typst#example-slide"
+#+end_src
+
+* 公開一覧
+
+| パッケージ | 公開 URL |
+|------------+----------|
+| =example-slide= | [[https://www.takeokunn.org/pdf/example-slide.pdf][PDF]] |
+| =example-slide-light-theme= | [[https://www.takeokunn.org/pdf/example-slide-light-theme.pdf][PDF]] |
+| =example-slide-talk-theme= | [[https://www.takeokunn.org/pdf/example-slide-talk-theme.pdf][PDF]] / [[https://www.takeokunn.org/pdf/example-slide-talk-theme.html][HTML]] |
+| =nix-meetup-3-my-nix-usecase= | [[https://www.takeokunn.org/pdf/nix-meetup-3-my-nix-usecase.pdf][PDF]] |
+| =phperkaigi-2025-pamphlet= | [[https://www.takeokunn.org/pdf/phperkaigi-2025-pamphlet.pdf][PDF]] |
+| =phperkaigi-2026-pamphlet= | [[https://www.takeokunn.org/pdf/phperkaigi-2026-pamphlet.pdf][PDF]] |
+| =typst-presentation-practice= | [[https://www.takeokunn.org/pdf/typst-presentation-practice.pdf][PDF]] |
+| =publishing-nix-series-software-design= | [[https://www.takeokunn.org/pdf/publishing-nix-series-software-design.pdf][PDF]] |
