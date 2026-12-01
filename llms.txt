@@ -1,0 +1,134 @@
+# takeokunn's blog
+
+> フロントエンドからインフラまで Web 開発の運用を担当し、CI/CD や開発環境などの足回りを整える仕事が好きです。東京Emacs勉強会と Nix 日本語コミュニティを主催しています。
+
+記事は Zettelkasten の分類でセクションに分けています。
+
+- fleeting: 小さな技術メモ
+- permanent: まとまった技術メモ
+- literature: 本や資料の読書記録
+- diary: 日記
+- poem: ポエム
+
+## Posts
+
+- [nix-darwinのlinux-builderでNixOSを動かす](https://www.takeokunn.org/posts/fleeting/20251130151735-run_nixos_apple_linux_builder/): OrbStackではk8sが動かなかったため、nix-darwinのlinux-builderを有効にしてNixOSを動かした。設定例とsshで接続する手順を書いた。
+- [2025年12月 個人的claude codeワークフロー](https://www.takeokunn.org/posts/permanent/20251220235900-my_claude_code_workflow/): Claude Codeをマルチエージェントシステムとして活用するためのカスタマイズ手法
+- [「The Rust Programming Language 日本語版」の読書記録](https://www.takeokunn.org/posts/literature/therustp1-online/): 業務でRustを使うため「The Rust Programming Language 日本語版」を読んだ記録。所有権、借用、ライフタイム、スマートポインタ、並行性、パターンマッチの要点を引用とコード例でまとめた。
+- [社内読書会でThe Rust Programming Languageを読破した](https://www.takeokunn.org/posts/permanent/20251220235900-read_the_rust_programming_language/): 社内で2025年9月から12月まで平日毎日30分、The Rust Programming Languageを読破した読書会の記録。開催方法、うまくいった理由、今後やりたいことを書いた。
+- [blogをdev.toサポートした](https://www.takeokunn.org/posts/fleeting/20251124235900-support_dev_to/): org-roamで管理しているブログをdev.toにも対応させた。ox-gfmをwrapしたox-devto.elをNixでBuildし、GitHub Actionsで同期する。
+- [複数人でAirbnbを借りた時の清算方法](https://www.takeokunn.org/posts/fleeting/20251130154336-airbnb_warikan/): VimConfで10人規模のAirbnbを借りた際の割り勘方法。宿泊数と役割（学生は0倍、新卒は0.5倍など）の2軸で重みづけし、清算シートで按分して支払い状況を共有した。
+- [Neovimの設定をNixvimに移行した](https://www.takeokunn.org/posts/fleeting/20251124235900-migrate_nixvim/): 転職を機にNeovimをNixvimで設定した。Luaを書かずにNixで管理でき、AIにも設定させ、Nixの更新サイクルに乗せた。
+- [技術イベントのパンフレット記事をTypstでBuildする](https://www.takeokunn.org/posts/fleeting/20251130140627-build_pamphlet_article_by_typst/): 技術イベントのパンフレット記事をTypstで組版した。HackGenと2段組、codlyによる構文ハイライトを設定し、GitHub ActionsでBuildしてGitHub Pagesで公開した。
+- [Typst SlideのDracula Light Theme作成した](https://www.takeokunn.org/posts/fleeting/20251124235900-typst_slide_light_theme/): ダークテーマのスライドが会場によって見にくいため、Alucardを元にTypstスライドのライトテーマとTextMate Themeを作り、登壇で使った。
+- [digツールはdoggoが便利](https://www.takeokunn.org/posts/fleeting/20251220235900-dig_tool_doggo/): digの代わりにGo製のDNSクライアントdoggoを導入した記録。dogの更新が止まっていたため選び、home-manager moduleでshell completionを有効にし、quicやtlsへの対応を確認した。
+- [gitleaksを導入した](https://www.takeokunn.org/posts/fleeting/20251222124101-setup_gitleaks/): 秘密鍵をcommitしないためにgitleaksを導入した記録。home-manager moduleを自作し、devenvのgit hookにもpre-commitとしてgitleaksを設定した。
+- [簡易的なヒューリスティックパーサの自作方法](https://www.takeokunn.org/posts/fleeting/20251220235900-how_to_build_a_simple_heuristic_parser/): Dirtyな値を正規化するヒューリスティックパーサの作り方のメモ。適否の見極め、yamlでのテストデータ作成、Claude Codeにvitestで実装させる流れを書いた。
+- [emacs wgrepが便利だった](https://www.takeokunn.org/posts/fleeting/20251130141030-emacs_wgrep/): Emacs Advent Calendar 2025の2日目。grepバッファを直接編集して一括置換できるwgrepを調べ、projectileからproject.elへ移行する方針を書いた。
+- [個人的sketchybar設定](https://www.takeokunn.org/posts/fleeting/20251124235900-setting_sketchybar/): macOSのsketchybarをdracula themeの配色で設定した。左にAppleロゴ、ワークスペース、前面のアプリ、右にCPU、メモリ、Wi-Fi、音量、バッテリー、日時を表示する。
+- [個人的Aerospace設定](https://www.takeokunn.org/posts/fleeting/20251124235900-setting_aerospace/): macOSのタイル型Window ManagerであるAeroSpaceをnix-darwinで有効にし、基本設定、keybind、アプリケーション配置、外部ディスプレイ表示の設定をまとめた。
+- [k9sをDracula Theme対応した](https://www.takeokunn.org/posts/fleeting/20251124235900-k9s_dracula_theme/): k9sをhome-managerで導入し、skin機能で自作したdracula themeを適用した。Claude Codeにテーマを書かせた。
+- [emacs wdiredが便利だった](https://www.takeokunn.org/posts/fleeting/20251128124639-emacs_wdired_mode/): Emacs標準のwdiredでDiredのバッファを直接編集してファイル操作する方法を調べた。起動キーの割り当てと、パーミッション変更の設定を確認した。
+- [Geminiで専門家カスタムGemを作る](https://www.takeokunn.org/posts/fleeting/20250727134126-build_your_gemini_expert/): チャット型AIをGeminiに寄せた理由と、カスタムGemの作り方。Gemを作るGemや専門家Gemなど約20個を作り、回答の精度と情報量が上がった。
+- [プロポーザルの出し方・心構え](https://www.takeokunn.org/posts/fleeting/20250722020425-proposal_guide/): カンファレンスのプロポーザルを書く心構えとTips。日々のアウトプットをブログにまとめてプロポーザルにする流れ、不採択時の考え方、ネタがない時の対処を登壇経験から書いた。
+- [Hugoで生成したブログにllms.txtとllms-full.txtを導入した](https://www.takeokunn.org/posts/fleeting/20250718160938-add_llms_txt/): llms.txtとllms-full.txtの仕様を調べ、hugo-take-themeにlayoutを作ってこのブログにホスティングした。
+- [Makefileを便利コマンドメモとして使うことに対する違和感](https://www.takeokunn.org/posts/permanent/20250711132607-why_not_command_memo_makefile/): Makefileをプロジェクトのコマンドメモとして使う手法に感じる違和感の整理。想定利用者ごとに検討し、READMEの充実やpackage固有のscript機能を優先したい理由を書いた。
+- [はてなブックマークコメント非表示にした](https://www.takeokunn.org/posts/fleeting/20250709113618-disable_hatena_bookmark_comment/): 自作ブログだけ、metaタグでHatena::Bookmarkのnocommentを指定し、はてなブックマークのコメント一覧を非表示にした。
+- [GitHub Actions上でtblsを使ってスキーマ情報を取得してAIでSQLを生成する](https://www.takeokunn.org/posts/fleeting/20250628165348-github_actions_tbls_ai_sql_generation/): GitHub ActionsでMySQLにスキーマを反映してtblsのドキュメントをdbdocブランチに出力し、dbdocのリポジトリでAI AgentにSQLを生成させる運用のメモ。
+- [php-srcとyieldについて調査メモ](https://www.takeokunn.org/posts/fleeting/20250625115611-yield_in_php_src/): PHPのyieldについて、RFC、サンプルコード、php-srcのコンパイラ実装を読んで調べたメモ。
+- [node2nixの使い方](https://www.takeokunn.org/posts/fleeting/20250622133346-how_to_use_node2nix/): npm packageをNixで扱うnode2nixの使い方。node-packages.jsonから生成してhome-managerに組み込み、GitHub Actionsで毎日更新する。
+- [Typstで履歴書と職務経歴書をBuildする](https://www.takeokunn.org/posts/fleeting/20250619103829-build_cv_resume_with_typst/): 履歴書と職務経歴書をYAMLのコンテンツとTypstのテンプレートに分け、Nix BuildでPDFを生成できるようにした。フォントはHackGenを使った。
+- [React Router v7周辺キャッチアップメモ](https://www.takeokunn.org/posts/fleeting/20250616132230-catch_up_react_router_v7/): React Router v7、Mantine、Biome、Vite、Vitest、pnpmでサンドボックスを作り、2025年6月時点のWebフロントエンド事情をキャッチアップした記録。
+- [home-managerで自作moduleを作る](https://www.takeokunn.org/posts/fleeting/20250613195154-home_manager_custom_module/): home-managerの自作moduleの作り方をまとめた。tigは文字列、lnavはNix式をJSONに変換して設定ファイルを出力する例と、自作moduleの利点と欠点を載せた。
+- [AIを駆使してTypstスライドを生成する](https://www.takeokunn.org/posts/fleeting/20250610215948-ai_powered_typst_slide_generation/): PHP勉強会のLT用に、AIで作った目次案からGemini 2.5 ProでTypstスライドを生成し、手直ししてGitHub Pagesで公開した。生成から公開までの流れを書いた。
+- [EventBridge Ruleデバッグ方法メモ](https://www.takeokunn.org/posts/fleeting/20250608160858-how_to_debug_eventbridge_rule/): AWS ConsoleでEventBridge RuleをSample eventとEvent patternでテストする手順と、suffix-matchingがstringにしか使えず数値には発火しない点のメモ。
+- [Typstとpdfpcでプレゼン機能を実現する](https://www.takeokunn.org/posts/fleeting/20250608145128-presenting_with_typst_pdfpc/): Google Slideのプレゼンター表示の代わりに、Typstのpolyluxとpdfpcでスピーカーノートを別画面で確認できるようにした。polylux2pdfpcの使い方とM1 Macへの導入もまとめた。
+- [Typst自作テーマで登壇スライドを作成した](https://www.takeokunn.org/posts/fleeting/20250601214129-create_slide_by_typst_self_theme/): Nix meetup #3 大阪向けに、自作のTypstテーマでスライドを作った記録。オープニング、Agenda、自己紹介、ソースコードなど各スライドの書き方を例示している。
+- [keyoxideセットアップ](https://www.takeokunn.org/posts/fleeting/20250528112340-setup_keyoxide/): なりすまし対策として、GPG鍵をKeyoxideに登録し、Twitter、GitHub、DNSのTXTレコードをnotationで紐付けて本人性を示せるようにした手順。
+- [Excelファイルをtxtファイルに変換してNotebookLMに食わせる](https://www.takeokunn.org/posts/fleeting/20250523220142-migrate_excel_to_csv_and_import_notebooklm/): APIドキュメントのExcelファイルをxlsx2csvでcsvに変換し、拡張子をtxtにしてNotebookLMに読み込ませ、内容を質問できるようにした手順。
+- [GitHub Actions内で署名付きCommitをする](https://www.takeokunn.org/posts/fleeting/20250518201409-signed_commit_in_github_actions/): 署名付きCommitを強制したリポジトリで、GitHub Actionsから署名付きCommitをする方法。Sign専用の副鍵をActions Secretに登録し、ghaction-import-gpgで読み込む。
+- [DeepWiki調査メモ](https://www.takeokunn.org/posts/fleeting/20250518171454-deepwiki_memo/): DeepWikiとOSS版のdeepwiki-openを、規模の異なるOSSや自分のリポジトリで試し、生成されるドキュメントの質とChatの精度を調べたメモ。
+- [Emacs lsp-modeに新しいClientを追加する方法](https://www.takeokunn.org/posts/fleeting/20250518160750-how_to_contribute_emacs_lsp_mode/): Emacsのlsp-modeに新しいLanguage ServerのClientを追加する手順。clients/配下のファイル作成、動作確認、lsp-mode.elやCHANGELOGの更新、Pull Requestまで。
+- [個人的Local環境のGit Branch運用について](https://www.takeokunn.org/posts/fleeting/20250518144557-local_git_branch_operation/): 手元にLocal Branchを残さず、作業するときだけorigin/mainからブランチを作るGit運用をまとめた。MagitからGitHub CLIでPRをCheckoutする拡張も載せている。
+- [巨大なLaravelレポジトリでphpactorを使うTips](https://www.takeokunn.org/posts/fleeting/20250515004832-phpactor_performance_huge_projects/): 140万行規模のLaravelリポジトリでphpactorを快適に動かす設定集。PHPのメモリとJIT、.phpactor.jsonのタイムアウト、lsp-mode、laravel-ide-helperなどを調整した。
+- [2025年5月 Macの再インストール手順メモ](https://www.takeokunn.org/posts/fleeting/20250514222418-reinstall_mac_with_nix/): Macを再インストールした際の手順メモ。環境の大半はnixos-configurationのnix-darwinで構築し、GPG/SSH、IME、キーボードなどMac固有の設定は手作業で行った。
+- [GPG KeyのYubiKey運用をはじめた](https://www.takeokunn.org/posts/fleeting/20250514155803-yubikey_gpg_operation/): GPG鍵の主鍵と副鍵（Encrypt）をYubiKeyに焼き、端末ごとに作る副鍵（Sign、Auth）でコミット署名とSSH認証を行う運用を始めた手順。
+- [org-roam-ui-liteでblogの関係性を可視化する](https://www.takeokunn.org/posts/fleeting/20250511015532-host_org_roam_ui_lite/): org-roam-ui-liteをflake.nixでビルドしてGitHub Actionsに組み込み、blogの記事の関係図をGitHub Pagesで公開した手順。
+- [GitHub ActionsでCachixを導入する](https://www.takeokunn.org/posts/fleeting/20250510192642-use_cachix_in_github_actions/): GitHub Actionsのreusable actionにCachixを組み込み、Nixの実行環境を平均1分で用意できるようにしてCIを速くした。
+- [markdown-preview-modeとxwidgetsでリアルタイムプレビューする](https://www.takeokunn.org/posts/fleeting/20250510184016-preview_markdown_with_xwidgets/): markdown-preview-modeとpandocを導入し、Emacsのxwidgetでブラウザ表示してMarkdownをリアルタイムにプレビューする設定を書いた。
+- [private-terraformをHCP Terraformに移行した](https://www.takeokunn.org/posts/fleeting/20250507230034-use_private_terraform_cloud/): ローカルで管理していたtfstateをHCP Terraformに移行した記録。500 resourcesまで無料な点を理由に選び、サービスごとにディレクトリを分けてterraform importで既存リソースを移した。
+- [Typstテーマを自作した](https://www.takeokunn.org/posts/fleeting/20250506220914-create_typst_slide_theme/): polyluxをベースにDracula Theme風のTypstスライドテーマを自作し、flake.nixでのPDFビルドとorg-modeからのスライド作成までをまとめた。
+- [nixpkgsのunstableでEmacs Nativecomp Buildができない問題とワークアラウンド](https://www.takeokunn.org/posts/fleeting/20250417001805-emacs_nativecomp_bulid_error_nixpkgs_and_workaround/): aarch64-darwinのnixpkgs unstableでEmacsのnativecompがビルドできない問題の回避策としてwithNativeCompilation = falseを使う方法と、原因の重複LC_RPATHを書いた。
+- [credential管理をorg-encryptからpassword-storeに移行した](https://www.takeokunn.org/posts/fleeting/20250414001634-migrate_credential_manager_to_password_store/): credential管理をorg-encryptからpassword-storeに移した作業をメモした。advice運用でorg-nix-shellが動かなくなったのが動機で、passをorg-babelのnowebから呼ぶ。
+- [emacsでuniversal-ctagsを使う](https://www.takeokunn.org/posts/fleeting/20250410002747-use_universal_ctags_with_emacs/): universal-ctagsをNix経由で実行してTAGSを生成する方法と、TAGSがあればEmacsのxrefでM-.による定義ジャンプができることをまとめた。
+- [mcp-servers-nixを導入した](https://www.takeokunn.org/posts/fleeting/20250409210655-introduction_mcp_servers_nix/): MCPサーバーの設定を、org-babel-tangleとnode2nixでの管理からmcp-servers-nixとsops-nixでの管理に切り替えた。変更前後の違いと、home-managerへの組み込みを書いた。
+- [BitwardenとAuthyのアカウントを削除した](https://www.takeokunn.org/posts/fleeting/20250408134929-archive_bitwarden_account/): 移行後に使わなくなったBitwardenとAuthyのアカウントを、それぞれの公式の手順で削除した記録。
+- [お名前comからCloudflareにドメイン移管してTerraformで管理する](https://www.takeokunn.org/posts/fleeting/20250403220528-migrate_onamae_to_cloudflare_and_managed_by_terraform/): お名前comで管理していた個人ドメインをCloudflareに移管し、Terraformで管理するようにした手順。移管の動機と、providerとレコードの作成を書いた。
+- [Denoで簡易的なCLIツールを作る](https://www.takeokunn.org/posts/fleeting/20250403212205-deno_cli_sandbox/): Denoのcliffyでcatとgrepをサブコマンドに持つ簡易的なCLIツールを試作した手順。ディレクトリ構造、依存関係の追加、各コマンドの実装と実行例を載せている。
+- [flake.nixでポータブルな最小構成のEmacsを作成する](https://www.takeokunn.org/posts/fleeting/20250403230709-portable_minimal_emacs_with_flake_nix/): flake.nixでローカル環境に依存しない最小構成のEmacsをビルドする手順。init.elのuse-packageの:ensureをNixが読み、nix buildで実行できる。
+- [NextDNSを導入した](https://www.takeokunn.org/posts/fleeting/20250402012730-setup_nextdns/): NextDNSをTerraform Providerとnix-darwin、NixOSの設定で導入した手順。アカウント作成、Terraform設定、Nix設定、接続確認を書き、体感で速くなったと報告している。
+- [Terraform GitHub Providerを導入した](https://www.takeokunn.org/posts/fleeting/20250402001222-setup_private_terraform_github_provider/): 個人リポジトリを宣言的に管理するため、Terraform GitHub Providerを導入した手順。sopsでトークンを渡すprovider定義と、ssh key、gpg key、repositoryの定義を書いた。
+- [@github/copilot-language-serverをNixで扱う時のメモ](https://www.takeokunn.org/posts/fleeting/20250327190937-usage_github_copilot_language_server/): @github/copilot-language-serverをnode2nixでNixのパッケージにし、実行ファイルを取得してcopilot.elにPATHを通すまでの手順をメモした。
+- [2025年2月名古屋旅行](https://www.takeokunn.org/posts/diary/20250224140741-retrospective_nagoya_2025/): 2025年2月21日から24日の名古屋旅行の振り返り。phpcon名古屋での登壇と懇親会、喫茶マウンテンや東山動物園、名古屋グルメの記録を書いた。
+- [2025年2月 Neovimセットアップ](https://www.takeokunn.org/posts/fleeting/20250211111032-setup_neovim/): Neovimの最小設定を、Nixでの導入、Nixによるプラグイン管理、Kittyの採用、Luaでの設定の順にまとめた。lsp、skk、telescopeなどの設定も載せている。
+- [org-nix-shell入門](https://www.takeokunn.org/posts/fleeting/20250126140928-introduction_org_nix_shell/): Org関連パッケージorg-nix-shellの入れ方と、Nixで定義した環境をsrcブロックの:nix-shellで読み込む使い方をまとめた。古いPHPを動かす例や、wandbox風の使い方も載せている。
+- [Laravel LazyCollection in depth](https://www.takeokunn.org/posts/fleeting/20250204175231-laravel_lazy_collection_in_depth/): Laravel 10のLazyCollectionについて、sourceのClosureの扱い、遅延評価と即時評価の関数の違い、passthru関数をソースコードから読み解いてまとめた。
+- [Nixでdap-modeがエラーになった時のメモ](https://www.takeokunn.org/posts/fleeting/20250203131440-workaround_nix_dap_mode/): 2025年2月2日のnix flake update後にdap-modeのビルドが失敗した原因（dapui.elのdap-ui.elへのrename）と、preBuildをnullにするoverlayでの回避策を書いた。
+- [「Lispが安定してることがアピールポイントか」に対しての考察](https://www.takeokunn.org/posts/fleeting/20250129141559-why_lisp_is_stable/): 「Lispが安定していることはアピールポイントか」というconao3の指摘を受けて、自分の主張、指摘への回答、個人的な結論を整理した。
+- [個人的devenv運用](https://www.takeokunn.org/posts/fleeting/20250126135045-personal_devenv_tips/): cachix社のflake.nixラッパdevenvを、プロジェクト固有のパッケージ管理に使う個人的な運用をまとめた。Laravel用の設定例、direnvでの起動、dir-locals2.elでのPATH設定を書いている。
+- [org-crypt運用メモ](https://www.takeokunn.org/posts/fleeting/20250127144907-my_usage_org_crypt/): org-cryptで秘匿情報を部分的にGPG暗号化する設定と、org-babel-tangleと組み合わせたときのsave hookの問題をadviceで回避した方法をメモした。
+- [NixでTypstをBuildしGitHub Pagesでホスティングする](https://www.takeokunn.org/posts/fleeting/20250126114218-build_and_deploy_typst_using_nix/): Typstでスライドと組版記事を作るため、org-modeからox-typstで変換し、NixでPDFをビルドしてGitHub Actions経由でGitHub Pagesに配信する構成を書いた。
+- [2024年 全体振り返り](https://www.takeokunn.org/posts/permanent/20241221130328-retrospective_2024/): 2024年の全体振り返り。目標にした文芸的プログラミング（org-mode）、Nix、LLMの結果と、コミュニティ活動、イベント、仕事、2025年の目標をまとめた。
+- [VimConf2024 参加記](https://www.takeokunn.org/posts/diary/20241123101757-participation_vimconf_2024/): 2024年11月23日に開かれたVimConf 2024の参加記。キーノート、各セッション、LTの内容メモと感想、前日からの交流の様子を書いた。
+- [tcardgenをnixでパッケージ化する方法](https://www.takeokunn.org/posts/fleeting/20241122091116-how_to_package_tcardgen_with_nix/): Hugo用のOGP画像生成ツールtcardgenをNixでパッケージ化した手順。vendorHashの取得、Go 1.23に合わせたbuildGo123Moduleへの変更、devenvでの利用を書いた。
+- [2024年版private-isu構築メモ](https://www.takeokunn.org/posts/fleeting/20241117172034-how_to_launch_private_isu_2024/): ISUCON14の練習用にprivate-isuをAWSへ構築する際、CloudFormationテンプレートのAMIが存在せず失敗した件の対処メモ。動くAMIとt2.mediumに差し替えた。
+- [GnuPG 2.4.4でEmacsで発生していたバグ修正された](https://www.takeokunn.org/posts/fleeting/20240127163627-fix_emacs_gpg_bug/): GnuPG 2.4.4でEmacsのEasyPGが保存時にhangする問題が直った。Homebrewでの更新方法と、nixpkgs未対応の間にoverlayで2.4.4を使う方法を書いた。
+- [Zedファーストインプレッション](https://www.takeokunn.org/posts/fleeting/20240125232318-first_research_about_zed/): オープンソースになったエディタZedの初見メモ。手元でローカルビルドし、公式ドキュメントとディレクトリ構成をざっくり読んだ感想を書いた。
+- [2023年のorg-mode活用と今後の抱負](https://www.takeokunn.org/posts/permanent/20240112071806-my_relationship_with_org_mode_in_2023_and_how_navigate_in_2024/): 2023年に取り組んだorg-mode活用の事例集。init.el管理、ブログ、タスク管理、日報、org-babel、org-ai、ISUCON手順書などの運用と、今後の展望を書いた。Vim駅伝の記事。
+- [Emacsユーザーから見たvim-jp](https://www.takeokunn.org/posts/poem/20240117104306-perspective_of_vim_jp_from_emacser/): Emacsユーザーの視点でvim-jp slackへの参加手順を書いた記事。#welcomeでの自己紹介、#hobby-gourmetへの投稿などの流れと、Vim/Emacsエディタ戦争についての見解を書いた。
+- [テキストエディタがPHPをシンタックスハイライトする仕組みとモダンテキストエディタ事情について](https://www.takeokunn.org/posts/permanent/20240107122028-how_to_syntax_highlight_in_text_editor/): テキストエディタが構文をハイライトする仕組みを、正規表現ベースとTree-sitterなどのASTベースに分けて、PHPを例に説明した。PHPerKaigi 2024のパンフレット記事。
+- [AquaSKKをDvorak仕様にする方法](https://www.takeokunn.org/posts/fleeting/20240115131839-how_to_use_dvorak_in_aquaskk/): QWERTYからDvorak配列へ移る際に、macOSのキーボード設定とAquaSKKの設定画面でレイアウトをDvorakにそろえる手順のメモ。
+- [PHPカンファレンス北海道2024に参加してきました](https://www.takeokunn.org/posts/diary/20240112063123-retrospective_phpcondo_2024/): 2024年1月のPHPカンファレンス北海道2024に2泊3日で参加した記録。前夜祭と本編の各セッション・LTの感想と、3日目に小樽を回った行程を書いた。
+- [Authyからpassword-store-otpに移行した](https://www.takeokunn.org/posts/fleeting/20240110123142-migrate_authy_to_password_store_otp/): AuthyのTOTP情報をpassword-store-otpへ移行した手順。Nixでのpass-otp導入、Authy Desktopからの抽出、pass otpでの確認と、16個移行した結果を書いた。
+- [Bitwardenからpassword-storeに移行した](https://www.takeokunn.org/posts/fleeting/20240108211345-migrate_bitwarden_to_password_store/): Bitwardenからpassword-storeへ移行した作業メモ。bwコマンドでの抽出、pass導入、FishとEmacsの設定、183個のgpgファイルを作成した結果を書いた。
+- [org-roamで記事を管理しGitHub Actionsで適切に公開する](https://www.takeokunn.org/posts/permanent/20231219122351-how_to_manage_blog_by_org_roam/): org-roamで記事を管理し、GitHub Actions上でtextlintとsecretlintを通してHugoとZennへ公開するワークフロー。org-roamの設定、OrgからMarkdownへの変換、公開先ごとの設定を書いた。
+- [2023年小田原旅行記](https://www.takeokunn.org/posts/diary/20231030071757-2023_bokunatu_travel/): 2023年10月に1泊2日で小田原へ行った旅行記。他社との合同勉強会を開くことになった経緯、当日の様子、懇親会、2日目の過ごし方を書いた。
+- [PHP Exceptionのpropertyにあるcodeはuser-defined error code](https://www.takeokunn.org/posts/fleeting/20230801135235-what_is_php_exception_code/): PHPのExceptionのcodeがユーザー定義の整数値であることを、php-srcのコードを読んで確かめたメモ。getCodeの実装と使用例、PHPUnitのexpectExceptionCodeにも触れる。
+- [「PHP Lovers Meetup vol.0 ~ はじまりは<?phpから」に参加しました](https://www.takeokunn.org/posts/diary/20230710082646-retrospective_php_lovers_meetup_vol_0/): 2023年7月10日のPHP Lovers Meetup vol.0の参加記。Brefの作者によるサーバレスPHPのトークとBrefの本番運用の話、懇親会の様子を書いた。
+- [phpカンファレンス福岡2023に参加してきました](https://www.takeokunn.org/posts/diary/20230624093617-retrospective_phpconference_fukuoka_2023/): 2023年6月に3泊4日で参加したPHPカンファレンス福岡2023の旅行記。前夜祭、各セッションの感想、懇親会、北九州への移動と、次の遠征への持ち物メモを書いた。
+- [Emacs内でgpg fileがsaveできなくなった時に対応したことメモ](https://www.takeokunn.org/posts/fleeting/20230624130858-how_to_escape_emacs_gpg_bug/): Emacsでgpgファイルを保存するとhangする問題をGnuPGのバージョンを下げて回避した手順のメモ。Homebrewでgnupg@2.2を入れ直した。
+- [ob-phpstanを作った](https://www.takeokunn.org/posts/permanent/20230416154043-create_ob_phpstan/): ob-phpstanを作った
+- [phperkaigi 2023でパンフレット記事寄稿&登壇してきました](https://www.takeokunn.org/posts/diary/20230327015058-phperkaigi_2023_report/): phperkaigi 2023に参加した報告。パンフレットにPHP 8のJITの記事を寄稿し、スポンサーセッションで約10年もののPHPアプリケーションの改善について登壇した。
+- [「第149回 PHP勉強会＠東京」で登壇してきました](https://www.takeokunn.org/posts/diary/20230220161138-phpstudy_149_report/): 2023年2月15日の第149回 PHP勉強会＠東京で、phpstan-strict-rulesをテーマに登壇した報告。会場の挙手の結果や、PHPStanとemptyについての補足を書いた。
+- [VimとNeovimの使い分けと最小構成](https://www.takeokunn.org/posts/fleeting/20230209152709-using-vim-and-neovim-for-differenct-purposes-and-minimum-settings/): VimとNeovimの使い分けと最小構成
+- [Docker VolumeをCopy/Renameする方法](https://www.takeokunn.org/posts/fleeting/20230209111810-how_to_copy_and_rename_docker_volume/): Docker VolumeをCopy/Renameする方法
+- [aws-cliとecs-cliのconfigをorgで管理してdefault値を一切設定しない運用をする](https://www.takeokunn.org/posts/permanent/20230119162342-aws_cli_ecs_cli_configure_without_default_value_by_org/): aws-cliとecs-cliのconfigをorgで管理してdefault値を一切設定しない運用をする
+- [sitemap.xmlからURLを良い感じに抽出してPlaywrightでUIを目視確認する](https://www.takeokunn.org/posts/fleeting/20221222102844-run_playwright_by_sitemap/): playwright使ってみた
+- [PHP8から追加されたJITについて学ぼう!](https://www.takeokunn.org/posts/permanent/20221222111924-about_php_jit/): PHPのJITについて書く
+- [Emacsを世界最速級で起動する方法](https://www.takeokunn.org/posts/permanent/20221217132815-emacs_more_faster/): Emacsの起動時間を15〜25ms程度にした方法。起動速度の測り方を整理したうえで、NativeComp、early-init.el、byte-compile、async load、autoload、GC設定などの具体策を書いた。
+- [aws-sdk-php v3.245.0でBC breakをおこす](https://www.takeokunn.org/posts/fleeting/20221214165044-bc_break_aws_sdk_php_v3/): AwsClientの引数の配列の変更が入ったので壊れるから注意が必要
+- [fluent-bitをDockerで動かす](https://www.takeokunn.org/posts/fleeting/20221207173426-run_fluent_bit_docker/): fluent-bitをDockerで動かす方法のメモ
+- [fluent-bitに入門する](https://www.takeokunn.org/posts/permanent/20221207214034-about_fluent_bit/): fluent-bitに入門のしかたについて纏めた
+- [2021年に自分がemacs.dのカスタイマイズしたことについて](https://www.takeokunn.org/posts/permanent/20211203151122-configure_emacs_in_2021/): 2021年に自分がemacs.dのカスタイマイズしたことについて
+- [TwitterUIDの挙動とJavaScriptのBigIntについて](https://www.takeokunn.org/posts/permanent/20201028052323-twitter_uid_javascript_bigint/): TwitterUIDの挙動とJavaScriptのBigIntについて
+- [新人教育をしていて一番大事なのは「試行回数」だと思った](https://www.takeokunn.org/posts/permanent/20201003015736-most_important_thing_number_of_trials_for_newbie/): 新人教育をしていて一番大事なのは「試行回数」だと思った
+- [MacBookProの生前整理をする](https://www.takeokunn.org/posts/permanent/20201003000022-pc_cleaninng_before_out_of_order/): MacBookProの生前整理をする
+- [半年間毎週dependabotをmergeしたので知見を纏める](https://www.takeokunn.org/posts/permanent/20200909061755-knowledge_dependabot_merge/): 半年間毎週dependabotをmergeしたので知見を纏める
+- [RedashのQuery一覧を保存する方法](https://www.takeokunn.org/posts/permanent/20200511164322-redash_save_query_list/): RedashのQuery一覧を保存する方法
+- [エンジニア採用面接で考えていること](https://www.takeokunn.org/posts/permanent/20200202015651-thinking_about_recruit_interview/): エンジニア採用面接で考えていること
+- [開発体験向上について考えてること](https://www.takeokunn.org/posts/permanent/20190930175912-thinking_about_developer_experience/): 開発体験向上について考えてること
+- [JavaScriptのthisについて](https://www.takeokunn.org/posts/permanent/20190701050011-javascript_this_in_depth/): JavaScriptのthisについて
+- [EsLintでGlobの挙動で詰まった時のメモ](https://www.takeokunn.org/posts/permanent/20190531143338-eslint_glob_shell/): EsLintでGlobの挙動で詰まった時のメモ
+- [オフィスにアクセスポイントを導入した時やったこと](https://www.takeokunn.org/posts/permanent/20190529144603-office_access_point/): オフィスに無線ルータをアクセスポイントとして導入した際のメモ。転送速度、セキュリティ、最大接続数という選定基準と、管理画面での設定、PoEの感想を書いた。
+- [SVGにグラデーションのアニメーションをかける](https://www.takeokunn.org/posts/permanent/20190414045600-svg_gradation_animation/): SVGにグラデーションのアニメーションをかける
+- [Ubuntu FirefoxをEmacs Keybindにする](https://www.takeokunn.org/posts/permanent/20190413091854-ubuntu_firefox_emacs_keybind/): Ubuntu FirefoxをEmacs Keybindにする
+- [WebpackerでBulmaをbuildするとwarningが出るものの調査と対応](https://www.takeokunn.org/posts/permanent/20190411111745-webpacker_bulma_build_warning/): WebpackerでBulmaをbuildするとwarningが出るものの調査と対応
+- [AjaxとBrowser Cookie](https://www.takeokunn.org/posts/permanent/20190330064337-ajax_browser_cookie/): AjaxとBrowser Cookie
+- [npm libraryのbuild formatについて](https://www.takeokunn.org/posts/permanent/20190317001306-publish_npm_library_build_format/): npm libraryのbuild formatについて
+- [Common Lispのquoteについて](https://www.takeokunn.org/posts/permanent/20190316220021-common_lispdata_command_mode/): Common Lispのquoteについて
+- [MySQLのmax_allowed_packetについて](https://www.takeokunn.org/posts/permanent/20190309201924-mysql_max_allowed_packet/): MySQLのmax_allowed_packetについて
+- [docker-compose.ymlのportsについてのメモ](https://www.takeokunn.org/posts/permanent/20190226214952-docker_compose_yml_ports/): docker-compose.ymlのportsについてのメモ
+
+## Optional
+
+- [About Me](https://www.takeokunn.org/about/): Webエンジニアたけてぃ（@takeokunn）のプロフィールページ。仕事の内容と使う技術、Emacs・Nixなどの個人活動、登壇履歴をまとめている。
