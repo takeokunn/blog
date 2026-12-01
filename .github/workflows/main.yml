@@ -146,6 +146,10 @@ jobs:
         run: |
           nix build .#example-slide-light-theme
           cp result/example-slide-light-theme.pdf public/pdf/
+      - name: Generate example-slide-talk-theme
+        run: |
+          nix build .#example-slide-talk-theme
+          cp result/example-slide-talk-theme.pdf result/example-slide-talk-theme.html public/pdf/
       - name: Generate nix-meetup-3-my-nix-usecase
         run: |
           nix build .#nix-meetup-3-my-nix-usecase

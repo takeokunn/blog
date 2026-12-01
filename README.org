@@ -61,6 +61,7 @@ Each subdirectory contains:
 - [[https://typst.app/][Typst]] - Modern typesetting system
 - [[https://github.com/jmpunkt/ox-typst][ox-typst]] - org-mode to Typst
 - [[https://github.com/polylux-typ/polylux][polylux]] - Presentation slides for Typst
+- [[https://github.com/Loewe1000/typstage][typstage]] - Animated HTML slides and PDF handouts for Typst (=typst/themes/talk=)
 
 *** Build & Lint
 
@@ -105,6 +106,7 @@ Available Typst packages:
 
 - =example-slide= - [[https://www.takeokunn.org/pdf/example-slide.pdf][Example presentation]]
 - =example-slide-light-theme= - [[https://www.takeokunn.org/pdf/example-slide-light-theme.pdf][Light theme variant]]
+- =example-slide-talk-theme= - [[https://www.takeokunn.org/pdf/example-slide-talk-theme.html][Talk theme (animated HTML)]] / [[https://www.takeokunn.org/pdf/example-slide-talk-theme.pdf][PDF]]
 - =nix-meetup-3-my-nix-usecase= - [[https://www.takeokunn.org/pdf/nix-meetup-3-my-nix-usecase.pdf][Nix meetup presentation]]
 - =phperkaigi-2025-pamphlet= - [[https://www.takeokunn.org/pdf/phperkaigi-2025-pamphlet.pdf][PHPerKaigi 2025 article]]
 - =phperkaigi-2026-pamphlet= - [[https://www.takeokunn.org/pdf/phperkaigi-2026-pamphlet.pdf][PHPerKaigi 2026 article]]

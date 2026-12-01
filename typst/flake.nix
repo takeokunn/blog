@@ -6,6 +6,14 @@
       url = "github:typst/packages";
       flake = false;
     };
+    # The talk theme needs Typst 0.15, but bumping `nixpkgs` breaks codly 1.2.0
+    # in the polylux decks, so talk decks get their own nixpkgs.
+    nixpkgs-talk.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    # typstage 0.4.0 is not published to Typst Universe yet.
+    typstage = {
+      url = "github:Loewe1000/typstage";
+      flake = false;
+    };
   };
 
   outputs =
@@ -13,7 +21,9 @@
       self,
       nixpkgs,
       flake-utils,
-      typst-packages
+      typst-packages,
+      nixpkgs-talk,
+      typstage
     }:
     flake-utils.lib.eachDefaultSystem (
       system:
@@ -82,6 +92,40 @@
                 cp org/${name}/article.pdfpc $out/${name}.pdfpc
               '';
             };
+
+        pkgsTalk = import nixpkgs-talk { inherit system; };
+        typstagePackage = pkgs.runCommand "typstage-package" { } ''
+          mkdir -p $out/preview/typstage
+          ln -s ${typstage} $out/preview/typstage/0.4.0
+        '';
+
+        # Slide deck on the typstage-based talk theme (themes/talk): an animated
+        # HTML for presenting and a PDF for handing out.
+        buildTalkDeck = { name }:
+          pkgs.stdenv.mkDerivation {
+            inherit name;
+            src = ./.;
+            nativeBuildInputs = [
+              pkgsTalk.typst
+              (emacsPkg.pkgs.withPackages (epkgs: with epkgs; [ org ox-typst ]))
+            ];
+            buildPhase = ''
+              emacs --batch --load scripts/ox-typst.el --file org/${name}/article.org --funcall org-typst-slide-export-to-typst
+
+              export TYPST_FONT_PATHS="${pkgsTalk.noto-fonts-cjk-sans}/share/fonts:${pkgsTalk.jetbrains-mono}/share/fonts"
+              export TYPST_PACKAGE_PATH="${typstagePackage}"
+
+              cp ./themes/talk/talk.typ ./themes/talk/dracula.tmTheme ./themes/talk/alucard.tmTheme org/${name}/
+
+              typst compile --ignore-system-fonts org/${name}/article.typ
+              typst compile --ignore-system-fonts org/${name}/article.typ org/${name}/article.html --format html --features html
+            '';
+            installPhase = ''
+              mkdir -p $out
+              cp org/${name}/article.pdf $out/${name}.pdf
+              cp org/${name}/article.html $out/${name}.html
+            '';
+          };
       in
         {
           devShells.default = pkgs.mkShell {
@@ -96,6 +140,9 @@
             example-slide-light-theme = buildTypstProject {
               name = "example-slide-light-theme";
               type = "slide";
+            };
+            example-slide-talk-theme = buildTalkDeck {
+              name = "example-slide-talk-theme";
             };
             nix-meetup-3-my-nix-usecase = buildTypstProject {
               name = "nix-meetup-3-my-nix-usecase";

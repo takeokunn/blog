@@ -1,0 +1,365 @@
+:PROPERTIES:
+:ID:       8637DC49-4C68-4CF6-BD71-84D1C6AE8E2A
+:END:
+#+TITLE: Example Slide Talk Theme
+#+AUTHOR: takeokunn
+#+STARTUP: fold
+#+TYPST: #import "@preview/typstage:0.4.0": *
+#+TYPST: #import "./talk.typ": *
+#+TYPST: #set text(lang: "ja")
+#+TYPST: #show: talk-style
+#+begin_export typst
+#show: presentation.with(
+  theme: talk(
+    palette: sys.inputs.at("palette", default: "dracula"),
+    event: [Typst Meetup Tokyo \#1],
+    date: [2026.12.17],
+    venue: [\@Online],
+  ),
+  title: [*Typst* で\ 紙芝居スライドを作る],
+  subtitle: [〜typstage で、動く発表資料を 1 ファイルから〜],
+  author: [takeokunn],
+  transition: "slide",
+  section-back: none,
+  margin: talk-margin,
+)
+#+end_export
+** 自己紹介
+#+begin_export typst
+#profile(
+  name: [takeokunn],
+  affiliation: [[YOUR AFFILIATION]],
+  items: (
+    ([環境], [Nix / Emacs / org-mode]),
+    ([スライド], [org-mode → ox-typst → Typst]),
+    ([好きなもの], [[YOUR FAVORITE]]),
+  ),
+)
+#+end_export
+** 今日話すこと
+#+begin_export typst
+#agenda()
+#+end_export
+* テンプレート
+** 大きな一言
+#+begin_export typst
+#message([伝えたいことは、\ *1 枚に 1 つ*], sub: [message(...)])
+#+end_export
+** リードと用語
+#+begin_export typst
+#lead[*defs* は、用語と説明の組を 1 つずつ出す]
+
+#defs(reveal: true,
+  ([lead], [スライドの最初に置く 1 文], [強調した語がアクセント色になる]),
+  ([defs], [用語・説明・補足の組], [reveal: true でクリックごとに出す]),
+  ([note], [小さな補足], [出典やただし書きに使う]),
+)
+#+end_export
+** 2 段組み
+#+begin_export typst
+#two-cols(
+  [
+    #lead[左の段]
+    - 箇条書きの点はアクセント色
+    - *強調* はアクセント色の太字
+    - _斜体_ も、和文が崩れないよう太字にする
+  ],
+  [
+    #lead[右の段]
+    #checklist([設定を書く], [ビルドする], [発表する])
+  ],
+)
+#+end_export
+** 比べる
+#+begin_export typst
+#lead[*compare* は、変える前と後を並べる]
+
+#compare(
+  before: [
+    PDF の段階表示は、ページを複製してめくるだけ
+
+    #note[画面がパッと切り替わる]
+  ],
+  after: [
+    typstage なら、要素がその場で*動いて*現れる
+
+    #note[HTML で発表、PDF で配布]
+  ],
+)
+#+end_export
+** 手順
+#+begin_export typst
+#lead[*steps* は、番号付きのカードを矢印でつなぐ]
+
+#steps(
+  ([書く], [見出しと本文]),
+  ([ビルド], [HTML と PDF]),
+  ([発表], [全画面で話す]),
+  ([配る], [PDF を共有]),
+)
+#+end_export
+** 年表
+#+begin_export typst
+#lead[*timeline* は、出来事を左から右へ並べる]
+
+#timeline(
+  ([[YEAR]], [はじめた], [[NOTE]]),
+  ([[YEAR]], [広まった], [[NOTE]]),
+  ([[YEAR]], [変わった], [[NOTE]]),
+  ([[YEAR]], [いま], [[NOTE]]),
+)
+#+end_export
+** カード
+#+begin_export typst
+#lead[*cards* は、同じ重さの話題を横に並べる]
+
+#cards(
+  ([組版はそのまま], [Typst の組版を SVG として HTML に埋め込む]),
+  ([段階表示], [pause・anim・stagger で、要素ごとに出す]),
+  ([紙芝居], [morph で、同じ部品がスライドをまたいで動く]),
+)
+#+end_export
+** 数字を見せる
+#+begin_export typst
+#lead[*numbers* は、大きな数字と説明を並べる]
+
+#numbers(
+  ([[00]%], [[説明を書く]]),
+  ([[00]x], [[説明を書く]]),
+  ([[00]h], [[説明を書く]]),
+)
+#+end_export
+** 引用
+#+begin_export typst
+#quote-block([ここに引用を入れる。\ 短く、1〜2 行で。], by: [[出典]])
+#+end_export
+** 画像と本文
+#+begin_export typst
+#image-side([
+  #lead[*image-side*]
+  画像と本文を左右に並べる。
+
+  画像を渡さないと、置き場所の枠だけが出る
+
+  #note[image-side(img: image("photo.png"))[...]]
+])
+#+end_export
+** 良い点と気になる点
+#+begin_export typst
+#lead[*pros-cons* は、良い点と気になる点を並べて見せる]
+
+#pros-cons(
+  pros: ([1 ファイルで HTML と PDF], [Typst の組版がそのまま], [Node もサーバーも不要]),
+  cons: ([HTML 出力はまだ実験的], [Typst 0.15 以上が必要]),
+)
+#+end_export
+** 吹き出し
+#+begin_export typst
+#lead[*bubble* は、ひとことを添える]
+
+#bubble[人が寝ている間に、全部やってくれる。それが*自動復旧*]
+#+end_export
+** コード
+#+begin_export typst
+#two-cols(ratio: (1.3fr, 1fr),
+  terminal(title: "deck.typ")[
+    ```typ
+    #import "@preview/typstage:0.4.0": *
+    #import "./talk.typ": *
+
+    #show: talk-style
+    #show: presentation.with(
+      theme: talk(event: [Meetup]),
+      title: [*Typst* で発表],
+      margin: talk-margin,
+    )
+    ```
+  ],
+  [
+    #lead[*terminal*]
+    どの配色でも Dracula の黒い窓に、Dracula の色でコードを置く
+
+    本文中の `code` は緑の文字
+  ],
+)
+#+end_export
+** 用語集
+#+begin_export typst
+#lead[*glossary* は、用語を分類ごとに列に並べる]
+
+#glossary(
+  ([書き方], (([lead], [最初の 1 文]), ([defs], [用語と説明]), ([note], [小さな補足]))),
+  ([並べ方], (([two-cols], [2 段組み]), ([cards], [カードの並び]), ([steps], [手順]))),
+  ([見せ方], (([message], [大きな一言]), ([numbers], [大きな数字]), ([quote-block], [引用]))),
+)
+#+end_export
+* 紙芝居
+#+begin_export typst
+// 図を「step を受け取る関数」として書く。同じ名前の部品は、次のスライドへ
+// 移動・変形しながらつながる
+#let servers(step) = stage(380pt, 250pt, {
+  let lb-kind = if step == 4 { "new" } else { "box" }
+  piece(<lb>, x: 0pt, y: 0pt, w: 380pt, h: 32pt, kind: lb-kind, align-to: left + horizon,
+    size: 0.62em)[#h(4pt) ロードバランサー #h(1fr) 宛先: #if step >= 4 [サーバー 1・3] else [サーバー 1・2・3] #h(4pt)]
+  for (i, cx) in ((1, 56pt), (2, 190pt), (3, 324pt)) {
+    wire((cx, 32pt), (cx, 64pt), dashed: step >= 4 and i == 2)
+  }
+  let frame-kind(i) = if i == 2 and step >= 2 { "dim" } else { "frame" }
+  for (i, x) in ((1, 0pt), (2, 134pt), (3, 268pt)) {
+    piece(label("srv" + str(i)), x: x, y: 64pt, w: 112pt, h: 184pt, kind: frame-kind(i),
+      align-to: center + top, size: 0.62em)[サーバー #i]
+  }
+  piece(<app1>, x: 10pt, y: 104pt, w: 92pt, h: 30pt, kind: "accent")[app]
+  // サーバー 2 の app は、止まると薄くなり、次のスライドでサーバー 3 へ移る
+  if step < 3 {
+    piece(<app2>, x: 144pt, y: 104pt, w: 92pt, h: 30pt,
+      kind: if step >= 2 { "dim" } else { "accent" })[app]
+  } else {
+    piece(<app2>, x: 278pt, y: 146pt, w: 92pt, h: 30pt,
+      kind: if step == 3 { "new" } else { "accent" })[app]
+  }
+  piece(<app3>, x: 278pt, y: 104pt, w: 92pt, h: 30pt, kind: "accent")[app]
+  if step >= 2 { cross(<down>, x: 176pt, y: 170pt) }
+})
+#+end_export
+** サーバーが落ちたら
+#+begin_export typst
+#kami()
+
+#figure-side(servers(1), [
+  #lead[いつもは 3 台で動いている]
+  #defs(reveal: true,
+    ([ロードバランサー], [届いた通信を、3 台に振り分ける]),
+  )
+])
+#+end_export
+** サーバーが落ちたら
+#+begin_export typst
+#kami()
+
+#figure-side(servers(2), [
+  #lead[*サーバー 2* が落ちた]
+  #defs(reveal: true,
+    ([止まる], [サーバー 2 の app も一緒に止まる]),
+    ([まだ届く], [ロードバランサーは、まだ通信を送っている]),
+  )
+])
+#+end_export
+** サーバーが落ちたら
+#+begin_export typst
+#kami()
+
+#figure-side(servers(3), [
+  #lead[*サーバー 3* で起動し直す]
+  #defs(reveal: true,
+    ([動かす], [止まった app を、別のサーバーに移す], [前のスライドから箱が移動してくる]),
+  )
+])
+#+end_export
+** サーバーが落ちたら
+#+begin_export typst
+#kami()
+
+#figure-side(servers(4), [
+  #lead[*宛先*を直して元どおり]
+  #defs(reveal: true,
+    ([宛先を直す], [サーバー 2 を宛先から外す]),
+    ([新しく出たもの], [アクセント色の太枠で示す]),
+  )
+])
+#+end_export
+* コマ送り
+#+begin_export typst
+// キーボードのキー。(段, 列の位置, 幅, 刻印, 消えるクリック)
+// 消えるクリック: 1 = ファンクション列、2 = 数字列、なし = 残る
+#let keyboard-keys = {
+  let ks = ()
+  let row(r, labels, gone: none, widths: (:)) = {
+    let x = 0
+    let out = ()
+    for (i, l) in labels.enumerate() {
+      let w = widths.at(str(i), default: 1)
+      out.push((r: r, x: x, w: w, l: l, gone: gone))
+      x += w
+    }
+    out
+  }
+  ks += row(0, ("esc", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "⏏"), gone: 1,
+            widths: ("0": 1.5, "13": 1.5))
+  ks += row(1, ("`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "del"), gone: 2,
+            widths: ("13": 2))
+  ks += row(2, ("tab", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[", "]", "\\"), widths: ("0": 1.5, "13": 1.5))
+  ks += row(3, ("ctrl", "A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "'", "ret"), widths: ("0": 1.75, "12": 2.25))
+  ks += row(4, ("shift", "Z", "X", "C", "V", "B", "N", "M", ",", ".", "/", "shift"), widths: ("0": 2.25, "11": 2.75))
+  ks += row(5, ("fn", "opt", "cmd", "space", "space", "cmd", "opt"),
+            widths: ("0": 1.25, "1": 1.25, "2": 1.5, "3": 3.25, "4": 3.25, "5": 1.5, "6": 3))
+  ks
+}
+
+// t: 0 → 3。1 回目でファンクション列、2 回目で数字列が消え、3 回目で左右に割れる
+#let keyboard(t) = context {
+  let sw = theme-now().swatch
+  let u = 33pt                        // キー 1 つ分
+  let stage-w = 640pt
+  let p1 = phase(t, 1)
+  let p2 = phase(t, 2)
+  let p3 = phase(t, 3)
+  let gap = mix(0pt, 64pt, p3)        // 割れたときの左右の間
+  let x0 = (stage-w - 15 * u - gap) / 2
+  for k in keyboard-keys {
+    let fade-p = if k.gone == 1 { p1 } else if k.gone == 2 { p2 } else { 0 }
+    // 消えた列のぶん、上へ詰める
+    let rows-above = (if k.r > 0 { p1 } else { 0 }) + (if k.r > 1 { p2 } else { 0 })
+    let y = (k.r - rows-above) * u + (if k.gone != none { -8pt * fade-p } else { 0pt })
+    // キーボードの真ん中 (7.5 キー目) より右のキーは、右へずれる
+    let right = k.x + k.w / 2 > 7.5
+    let x = x0 + k.x * u + (if right { gap } else { 0pt })
+    // 消えるキーはオレンジ (注意)、残るキーはパープル (構造)
+    let c = if k.gone != none { sw.orange } else { theme-now().accent }
+    place(dx: x, dy: y + 4pt, box(width: k.w * u - 3pt, height: u - 3pt, radius: 4pt,
+      fill: sw.deep.transparentize(fade(fade-p)),
+      stroke: 1.4pt + c.transparentize(fade(fade-p)),
+      align(center + horizon, text(size: 9pt, weight: "bold", font: talk-mono,
+        fill: theme-now().ink.transparentize(fade(fade-p)), k.l))))
+  }
+  // 残っているキーの数
+  let total = keyboard-keys.len()
+  let n = total - keyboard-keys.filter(k => k.gone == 1).len() * p1 - keyboard-keys.filter(k => k.gone == 2).len() * p2
+  place(bottom + right, dx: -4pt, text(size: 26pt, weight: "black", fill: sw.pink,
+    features: ("palt",))[#calc.round(n) #text(size: 14pt)[キー]])
+}
+#+end_export
+** キーが減っていく
+#+begin_export typst
+#align(center, motion(steps: 3, width: 640pt, height: 214pt, keyboard))
+
+#note[クリック 1 回目: ファンクション列 / 2 回目: 数字列 / 3 回目: 左右に分かれる]
+#+end_export
+** コマ送りの書き方
+#+begin_export typst
+#two-cols(ratio: (1.25fr, 1fr),
+  terminal(title: "deck.typ")[
+    ```typ
+    #motion(steps: 2, height: 200pt, t => {
+      // 1 回目のクリックで右へ動く
+      let p = phase(t, 1)
+      place(dx: mix(0pt, 200pt, p), box[...])
+      // 2 回目のクリックで消える
+      let q = phase(t, 2)
+      place(box(fill: red.transparentize(fade(q))))
+    })
+    ```
+  ],
+  defs(
+    ([motion], [図を「進み具合 t」の関数で書く], [t はクリックごとに 1 ずつ進む]),
+    ([phase(t, i)], [i 回目のクリックの進み具合], [0 から 1。ゆっくり始まり止まる]),
+    ([mix(a, b, p)], [a と b の間の値]),
+  ),
+)
+
+#untitled()
+#thanks(sub: [takeokunn · Typst Meetup Tokyo \#1])
+
+#untitled()
+#qa()
+#+end_export

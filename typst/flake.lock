@@ -33,11 +33,29 @@
         "type": "github"
       }
     },
+    "nixpkgs-talk": {
+      "locked": {
+        "lastModified": 1796020869,
+        "narHash": "sha256-jUnXp3BS27F5TjsJ9xoY1wd+FWLFX8XU2AI+4c2gSBo=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "7687e73ff4391c39d61e37f5628756e47bfb0cdf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "flake-utils": "flake-utils",
         "nixpkgs": "nixpkgs",
-        "typst-packages": "typst-packages"
+        "nixpkgs-talk": "nixpkgs-talk",
+        "typst-packages": "typst-packages",
+        "typstage": "typstage"
       }
     },
     "systems": {
@@ -68,6 +86,22 @@
       "original": {
         "owner": "typst",
         "repo": "packages",
+        "type": "github"
+      }
+    },
+    "typstage": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795863852,
+        "narHash": "sha256-Cha1upEe1ZSCKMR6VPBULaALK9sduacazuJr4oN8bCU=",
+        "owner": "Loewe1000",
+        "repo": "typstage",
+        "rev": "ffc3d50cb4de51d92b6d3b202506d7c0173b9e39",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Loewe1000",
+        "repo": "typstage",
         "type": "github"
       }
     }
