@@ -31,6 +31,7 @@ EventBridge Ruleのデバッグをするには[[https://docs.aws.amazon.com/ja_j
 
 対象のEventBusを選択して =Create Rule= を押す。
 
+#+ATTR_HTML: :alt AWS コンソールの EventBridge Rules 画面。イベントバスを選び、Create rule ボタンを押す位置を示している
 [[file:../../static/images/448BDAE9-E4D3-45BF-84EA-8C954508FED8.png]]
 
 ** 2. 「Build event pattern」を開く
@@ -41,6 +42,7 @@ Define rule detailのnameは適当に入れる。
 
 「Enter my own」を選択して「Misc > Webhook Sample」にあるようなテスト用のJsonを入れる。
 
+#+ATTR_HTML: :alt Sample event の入力欄。Enter my own を選び、Shopify Webhook のテスト用 JSON を貼り付けている
 [[file:../../static/images/8CDED877-B8C3-4432-BA86-F867C5914C31.png]]
 
 以下はShopifyの =inventory_items/create= の実データをマスクしたもの。
@@ -86,6 +88,7 @@ Define rule detailのnameは適当に入れる。
 
 検証したいEventBridge Ruleを貼り付けて 「Test pattern」 をすると検証できる。
 
+#+ATTR_HTML: :alt Event pattern に JSON を書いて Test pattern を実行し、Sample event matched the event pattern と表示された画面
 [[file:../../static/images/86DD23E0-7577-47D1-BC1E-84930BA9DBB3.png]]
 
 * 得られた結果・所感

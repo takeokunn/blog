@@ -112,6 +112,7 @@ Terraform Cloudflare Providerを使う。
 
 正常に =terraform apply=  されていることを確認する。
 
+#+ATTR_HTML: :alt Cloudflare の DNS 管理画面。terraform apply で作成した A レコードと CNAME レコードが並んでいる
 [[file:../../static/images/67154738-5226-46D6-80F3-959E0BD1F962.png]]
 
 * 終わりに

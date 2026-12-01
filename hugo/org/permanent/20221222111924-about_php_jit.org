@@ -58,6 +58,7 @@ OPCacheとJITの立ち位置について解説していきます。
 
 ** PHPのみの場合
 
+#+ATTR_HTML: :alt PHPのみの場合の処理の流れ。字句解析と構文解析を経てVMで実行し、毎回すべての工程を行う
 [[file:../../static/images/E629D887-07A8-4018-9F8A-D2F8EDA7F579.png]]
 
 PHPは通常、図のような処理が行われます。
@@ -78,6 +79,7 @@ PHPサーバのプロセスを再起動せずにコードが反映されると�
 
 ** OPCacheの場合
 
+#+ATTR_HTML: :alt OPCacheを有効にしたときの処理の流れ。2回目以降は字句解析と構文解析を省く
 [[file:../../static/images/9187F38B-4144-4714-ACCE-A2B61E58AFBC.png]]
 
 OPCacheを有効にすると、図のような処理が行われます。
@@ -95,6 +97,7 @@ OPCacheはPHP 5.5で標準機能として取り込まれたもので、それ以
 
 ** JITの場合
 
+#+ATTR_HTML: :alt JITを有効にしたときの処理の流れ。頻出するホットコードをマシンコードにしてVMを経由せずCPUで直接実行する
 [[file:../../static/images/83898EDD-3E79-48F6-B725-8298DC6428CF.png]]
 
 JITを有効にすると、図のような処理が行われます。

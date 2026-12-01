@@ -104,6 +104,7 @@ https://github.com/takeokunn/typst-resume-template/tree/main/cv
 
 https://github.com/takeokunn/typst-resume-template/blob/main/cv/cv.pdf
 
+#+ATTR_HTML: :alt Typst で作った履歴書テンプレートの PDF。氏名や学歴、職歴の欄がある
 [[file:../../static/images/A5A59874-BF32-497C-A7F5-C8043C66B8E8.png]]
 
 ** 4. 職務経歴書テンプレート作成
@@ -122,6 +123,7 @@ https://github.com/takeokunn/typst-resume-template/tree/main/resume
 
 https://github.com/takeokunn/typst-resume-template/blob/main/resume/resume.pdf
 
+#+ATTR_HTML: :alt Typst で作った職務経歴書テンプレートの PDF。業務概要と業務詳細の表がある
 [[file:../../static/images/EAE12BCE-37A4-4138-B50F-B71A6BD2F7A5.png]]
 
 ** 5. コンテンツを埋めて提出する

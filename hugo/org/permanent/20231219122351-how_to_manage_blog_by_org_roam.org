@@ -190,6 +190,7 @@ Webデザインに特別こだわりがあったり、Webサイトを学習目�
 * 全体の流れ
 ** ワークフロー
 
+#+ATTR_HTML: :alt Emacsからpushすると、GitHub ActionsでLinterとExportが走り、HugoとZennへ公開されるワークフロー図
 [[file:../../static/images/06C3BC2E-F1DD-4FAE-954B-CC8459ED46B7.png]]
 
 #+begin_src text :file (expand-file-name "~/.ghq/github.com/takeokunn/blog/static/images/06C3BC2E-F1DD-4FAE-954B-CC8459ED46B7.png")
@@ -203,6 +204,7 @@ Webデザインに特別こだわりがあったり、Webサイトを学習目�
       D --> |publish| F[Zenn]
 #+end_src
 
+#+ATTR_HTML: :alt Emacsからpushすると、GitHub ActionsでLinterとExportが走り、HugoとZennへ公開されるワークフロー図
 #+RESULTS:
 [[file:../../static/images/06C3BC2E-F1DD-4FAE-954B-CC8459ED46B7.png]]
 
@@ -637,6 +639,7 @@ tcardgen/ogp.yml:
     boxAlign: Left
 #+end_src
 
+#+ATTR_HTML: :alt ブログ記事のタイトルと著者名を載せて自動生成したOGP画像の例
 [[file:../../static/images/7393CC74-ED44-4DEF-8374-550864B07D49.png]]
 
 生成したOGPを反映するには自作テーマ側の変更の必要だったので次のように対応しました。

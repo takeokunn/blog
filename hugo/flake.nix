@@ -108,8 +108,6 @@
               src = ./.;
               nativeBuildInputs = with pkgs; [
                 hugo
-                # nixpkgs の Hugo は libsass を含まないため、テーマの SCSS には Dart Sass が要る
-                dart-sass
                 (python3.withPackages (ps: [ ps.pillow budoux ]))
                 (emacsPkg.pkgs.withPackages (epkgs: (with epkgs.melpaPackages; [ ox-hugo org-roam ])))
               ];

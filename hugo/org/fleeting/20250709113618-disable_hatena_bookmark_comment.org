@@ -68,6 +68,7 @@ https://github.com/takeokunn/hugo-take-theme/commit/618ddf7990affdbf0b72c705fc4e
 2. コメントを書く
 3. シークレットブラウザで非表示になっていることを確認
 
+#+ATTR_HTML: :alt はてなブックマークの比較画面。ログイン状態とシークレットブラウザで、コメントが非表示になっていることを確認している
 [[file:../../static/images/09E03652-CE70-484B-86B0-BC64CBD5D956.png]]
 
 * 得られた結果・所感

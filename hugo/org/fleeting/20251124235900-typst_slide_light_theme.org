@@ -59,10 +59,13 @@ https://github.com/takeokunn/blog/blob/main/typst/themes/Alucard.tmTheme
 
 https://www.takeokunn.org/pdf/publishing-nix-series-software-design.pdf
 
+#+ATTR_HTML: :alt Software Design での Nix 連載を紹介するスライドの表紙。PHP 勉強会での登壇資料
 [[file:../../static/images/2617E50F-5B65-4E93-8C84-A7383E460218.png]]
 
+#+ATTR_HTML: :alt スライドの1枚。雑誌にサインをした会の様子を写真で示している
 [[file:../../static/images/A53EA15D-765C-4BC1-A389-93E4C5D668B1.png]]
 
+#+ATTR_HTML: :alt スライドの1枚。雑誌連載の初稿提出から書店に並ぶまでのサイクルを箇条書きにしている
 [[file:../../static/images/B9C671A0-08B7-4EFD-9160-57FA8A3323A3.png]]
 
 * 今後の展開・検討事項

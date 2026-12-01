@@ -26,12 +26,15 @@
 
 次のような設定になってればよい。
 
+#+ATTR_HTML: :alt macOS のキーボード設定の入力ソース一覧。Dvorak を追加し、キー配列が Dvorak になっている
 [[file:../../static/images/7F6C45FE-1CBF-468E-A23A-4FDA51F8265F.png]]
 * AquaSKK設定
 AquaSKKの設定画面にキーボードレイアウトを指定できる場所がある。さきほど指定したDvorak配列を指定する。
 
+#+ATTR_HTML: :alt AquaSKK の環境設定画面。キーボードレイアウトに Dvorak を選んでいる
 [[file:../../static/images/EA7ACD8B-52C4-4927-9EB2-A24906E9263B.png]]
 
 即時で反映されない場合は設定反映を押して明示的に反映させる。
 
+#+ATTR_HTML: :alt メニューバーの入力ソースメニュー。AquaSKK の環境設定と設定ファイルの再読み込みが選べる
 [[file:../../static/images/ED26E819-448B-41F9-800A-A5C8F56679F8.png]]

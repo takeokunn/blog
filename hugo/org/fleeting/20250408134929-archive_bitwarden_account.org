@@ -27,6 +27,7 @@
 
 「個人のアカウントを削除します > アカウントを削除」で特に警告も出ずにサクっと消えた。
 
+#+ATTR_HTML: :alt Bitwarden のアカウント削除ダイアログ。マスターパスワードを入力してアカウントを削除する
 [[file:../../static/images/F156CC55-0D2F-4F33-9B11-DD831588D5A7.png]]
 
 ** 2. Authy
@@ -35,6 +36,7 @@
 
 https://www.authy.com/account/delete/
 
+#+ATTR_HTML: :alt Authy のアカウント削除を確認するメール。Delete my Authy account ボタンから削除を進める
 [[file:../../static/images/9AE8AD89-1FE5-4218-8EF8-0F31B915EF11.png]]
 
 * 終わりに

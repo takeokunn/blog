@@ -89,6 +89,7 @@ https://github.com/takeokunn/nixos-configuration/blob/9b70ffde2c5d0233c0c78b63a1
 
 sshしてsudoできるようになった。
 
+#+ATTR_HTML: :alt NixOS の Linux builder に ssh し、fastfetch で情報を確認してから sudo su で root になった端末
 [[file:../../static/images/455BF273-2F6B-4D49-8179-618E431DE1F6.png]]
 
 * 今後の展開・検討事項

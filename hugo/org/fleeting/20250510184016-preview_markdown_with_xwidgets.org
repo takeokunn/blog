@@ -54,6 +54,7 @@ previewを起動する時にxwidget経由で開くようにした。
 他エディタに遜色ないくらい体験が良くなった。
 WebSocket Serverも立ててくれるのでリアルタイムプレビューも可能になった。
 
+#+ATTR_HTML: :alt Emacs の xwidget-webkit で Markdown をプレビューしている画面。右側にソースを並べている
 [[file:../../static/images/294497E0-19F6-44FD-8664-826BF09039CF.png]]
 
 * 今後の展開・検討事項

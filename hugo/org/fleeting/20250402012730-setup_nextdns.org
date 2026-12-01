@@ -155,6 +155,7 @@ https://search.nixos.org/options?channel=24.11&from=0&size=50&sort=relevance&typ
 
 管理画面で有効になっていることを確認できればよい。
 
+#+ATTR_HTML: :alt NextDNS の管理画面。セットアップのタブで、この端末が NextDNS を使用中と表示されている
 [[file:../../static/images/F20AAC35-AE8E-4165-BE3C-F39FDC46731A.png]]
 
 ついでにAndroidも設定をした。

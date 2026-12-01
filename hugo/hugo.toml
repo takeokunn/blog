@@ -11,6 +11,24 @@ theme = "hugo-take-theme"
 
 timeZone = "Asia/Tokyo"
 
+# robots.txt comes from the theme: it allows every crawler and names sitemap.xml.
+enableRobotsTXT = true
+
+# Images under static/images are also mounted as assets, so the theme can size
+# them and serve WebP for the figure shortcode that ox-hugo emits. Adding mounts replaces Hugo's
+# defaults for those targets, so static and assets are listed again.
+[[module.mounts]]
+source = "static"
+target = "static"
+
+[[module.mounts]]
+source = "assets"
+target = "assets"
+
+[[module.mounts]]
+source = "static/images"
+target = "assets/images"
+
 [params]
 DateForm = "2006.01.02"
 brand = "{name}.blog"
@@ -37,6 +55,17 @@ twitter = "https://x.com/takeokunn/"
 github = "https://github.com/takeokunn"
 keyoxide = "https://keyoxide.org/0B10DAA7BA0236D7382287660F79C0AB03FD7A1C"
 rss = "/index.xml"
+
+[params.llms]
+details = """
+記事は Zettelkasten の分類でセクションに分けています。
+
+- fleeting: 小さな技術メモ
+- permanent: まとまった技術メモ
+- literature: 本や資料の読書記録
+- diary: 日記
+- poem: ポエム
+"""
 
 [params.socialHandles]
 github = "@takeokunn"

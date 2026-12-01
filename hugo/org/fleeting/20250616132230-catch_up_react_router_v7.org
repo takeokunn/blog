@@ -320,6 +320,7 @@ Vitestはカバレッジを簡単に出力できるのもよい。
 
 GUIでも確認が取れる。
 
+#+ATTR_HTML: :alt Vitest の UI とカバレッジレポート。全テストが通り、ステートメントカバレッジが97%になっている
 [[file:../../static/images/8E8A4CC8-DB1A-455D-B0A8-E27B46932786.png]]
 
 *** 4.4. Mantine導入

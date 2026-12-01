@@ -112,6 +112,7 @@ double の表す値　＝　(-1)^符号部 × 2^(指数部-1023) × 1.仮数部
 #+end_example
 
 #+caption:
+#+ATTR_HTML: :alt doubleのビット構成を示す図。符号部、指数部、仮数部に64ビットが割り当てられる
 [[https://www.cc.kyoto-su.ac.jp/~yamada/programming/double.png]]
 
 - 符号は、0なら正、1なら負

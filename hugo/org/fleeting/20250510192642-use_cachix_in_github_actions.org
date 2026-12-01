@@ -77,6 +77,7 @@ reusable actionからは =secrets.XX= を参照できないので引数で渡す
 
 https://github.com/takeokunn/blog/actions
 
+#+ATTR_HTML: :alt GitHub Actions の実行結果。Cachix 導入後の各ジョブが成功し、全体の所要時間が短くなっている
 [[file:../../static/images/E79CB8EB-4877-4997-AD8C-C78E1045C12E.png]]
 
 Cachixの導入は簡単で苦労した所が特になかった。

@@ -77,6 +77,7 @@ Dired上で起動するの方法は =wdired-change-to-wdired-mode= を有効に�
 2. ファイル名やpermissionを変更する
 3. =C-c C-c= で保存する or =C-c C-k= でロールバックする
 
+#+ATTR_HTML: :alt Emacs の Editable Dired 画面。ファイル名を直接編集でき、C-c C-c で保存、C-c C-k で破棄できる
 [[file:../../static/images/E62300C4-243B-413C-9C25-32897789BDF6.png]]
 
 * 得られた結果・所感
