@@ -124,8 +124,10 @@ natsukium謹製の [[https://github.com/natsukium/mcp-servers-nix][natsukium/mcp
 
 正常に動くことを確認できた。
 
+#+ATTR_HTML: :alt Claude Desktop の設定画面。Developer タブで brave-search などの MCP サーバーが running になっている
 [[file:../../static/images/B895E989-CD33-4A5E-967D-66E6DD2F3401.png]]
 
+#+ATTR_HTML: :alt Claude Desktop のチャット。brave-search 経由で mcp-servers-nix を検索させ、結果が返ってきている
 [[file:../../static/images/B7AFBD4E-D4F3-49E8-A809-DEA091F5B3B0.png]]
 
 =$ cat ~/Library/Application\ Support/Claude/claude_desktop_config.json=:

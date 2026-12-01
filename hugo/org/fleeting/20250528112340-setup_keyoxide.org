@@ -167,6 +167,7 @@ https://keys.openpgp.org/upload
 
 https://keyoxide.org/0B10DAA7BA0236D7382287660F79C0AB03FD7A1C
 
+#+ATTR_HTML: :alt Keyoxide のプロフィールページ。DNS、GitHub、Twitter のアイデンティティ証明が検証済みになっている
 [[file:../../static/images/480ABAFE-75DD-415C-99FB-941039A5D1FD.png]]
 
 =showpref= で現在の =notations= を確認できる。

@@ -139,6 +139,7 @@ Claude Codeは2種類のCLAUDE.mdを認識します。
 
 ** 4.1. 階層構造の概要
 
+#+ATTR_HTML: :alt CLAUDE.mdがCommands、Agents、Skillsの順に処理を委譲する階層構造の図
 [[file:../../static/images/CC3ED851-5E06-4A5C-BC6A-1DEF112BE45E.png]]
 
 #+begin_src mermaid :exports none
@@ -206,6 +207,7 @@ AIに作業を任せる際、もっとも危険なのは「調査しているつ
 
 ワークフローは4つのフェーズで構成されています。Investigation Phaseでは =/define= / =/ask= / =/bug= で調査します（読み取り専用）。Execution Phaseでは =/execute= でタスクを実行します。Quality Phaseでは =/feedback= でコードレビューし、問題があれば =/execute= に戻ります。Output Phaseでは =/markdown= でドキュメントを出力します。このサイクルを回すことで、品質を担保しながら開発を進められます。
 
+#+ATTR_HTML: :alt 調査、実行、品質確認、出力の4フェーズでコマンドが連携し、レビューで問題があれば実行に戻るワークフロー図
 [[file:../../static/images/2D573FE7-304B-4379-B3C5-E0542F4DA022.png]]
 
 #+begin_src mermaid :exports none
@@ -508,6 +510,7 @@ Claude Code自身もコードを生成できますが、複雑なリファクタ
 
 私のワークフローでは、ツールの使用に明確な優先度を設けています。
 
+#+ATTR_HTML: :alt ツール優先度の階層。基本ツール、Serena、Context7、Codexの順に低コストから高機能へ使い分ける
 [[file:../../static/images/948E82A2-58AB-41CB-AD87-1DF1081C5C17.png]]
 
 #+begin_src mermaid :exports none
@@ -546,6 +549,7 @@ mcpServers =
 
 3つのMCP Serverは独立して動くのではなく、ワークフローの各フェーズで連携します。次のシーケンス図は、ユーザーからの実装依頼が完了するまでの流れを示しています。
 
+#+ATTR_HTML: :alt ライブラリを使った実装依頼で、Claude CodeがContext7、Serena、Codexを順に呼び出す流れのシーケンス図
 [[file:../../static/images/67C913D9-DA99-4696-994B-AAE6FD9E486A.png]]
 
 #+begin_src mermaid :exports none

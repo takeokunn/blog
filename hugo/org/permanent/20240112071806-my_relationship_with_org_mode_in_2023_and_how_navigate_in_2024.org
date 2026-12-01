@@ -100,6 +100,7 @@ GitHub Actions経由で [[https://emacs.takeokunn.org/][https://emacs.takeokunn.
 [[https://github.com/takeokunn/.emacs.d/blob/main/index.org][init.org]] に8000行くらい設定を書いていて、[[https://github.com/takeokunn/.emacs.d/blob/main/index.org][init.org]] から =init.el= とHTMLを生成できるようにしています。
 また、[[https://github.com/takeokunn/.emacs.d/blob/main/yasnippets.org][yasnippets.org]] や [[https://github.com/takeokunn/.emacs.d/blob/main/early-init.org][early-init.org]] など =init.el= 以外の設定ファイルもorg-modeから生成できるようにしています。
 
+#+ATTR_HTML: :alt Emacsでorg-modeの設定ファイルを開いた画面。見出しを折りたたんで約8000行の設定を階層的に管理している
 [[file:../../static/images/8F2EB14A-410B-44C1-8987-69731F119BD5.png]]
 ** ブログ管理
 [[https://github.com/takeokunn/blog][takeokunn/blog]] にてブログを管理しています。この記事も当然org-modeで書かれています。

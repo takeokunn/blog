@@ -99,6 +99,7 @@ TypeScriptでも ~noImplicitAny~ を有効にするには初期じゃないと�
 
 ~isset~ ~empty~ ~is_null~ の比較表をどう頑張っても覚えられないという話をしました。
 
+#+ATTR_HTML: :alt issetとemptyとis_nullが、値ごとにtrueとfalseのどちらを返すかをまとめた早見表
 [[file:../../static/images/27E106C5-239D-4F0F-9504-D6295FFFED78.png]]
 
 出典： [[https://qiita.com/shinichi-takii/items/00aed26f96cf6bb3fe62][PHP isset, empty, is_null の違い早見表]]

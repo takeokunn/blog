@@ -53,6 +53,7 @@ Amazonで [[https://www.amazon.co.jp/dp/B08DHL1YDL?ref=ppx_yo2ov_dt_b_fed_asin_t
 
 https://news.mynavi.jp/techplus/article/20240906-3019439/
 
+#+ATTR_HTML: :alt YubiKey Manager の画面。YubiKey 5C NFC のファームウェアが 5.7 系であることを示している
 [[file:../../static/images/DAA52C19-34D9-4119-A071-7FE95005EAC3.png]]
 
 代理店が完売状態が続いていて辛い。

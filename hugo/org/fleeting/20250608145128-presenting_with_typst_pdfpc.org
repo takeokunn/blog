@@ -175,6 +175,7 @@ https://formulae.brew.sh/formula/pdfpc
   $ /opt/homebrew/bin/pdfpc result/foo.pdf -R result/foo.pdfpc
 #+end_src
 
+#+ATTR_HTML: :alt pdfpc の発表者画面。現在のスライドと次のスライド、発表者ノート、タイマーが表示されている
 [[file:../../static/images/10CAB95D-C307-46B7-BDBA-29E0D9085FA3.png]]
 
 ** 3. pdfpcの使い方確認
@@ -188,6 +189,7 @@ https://formulae.brew.sh/formula/pdfpc
 
 =?= で画面上でkeybindを確認できるようだ。
 
+#+ATTR_HTML: :alt pdfpc で ? キーを押して表示したキーバインド一覧の画面
 [[file:../../static/images/DA6E03AC-6232-4B94-82C0-ABA25F6ED732.png]]
 
 * 得られた結果・所感

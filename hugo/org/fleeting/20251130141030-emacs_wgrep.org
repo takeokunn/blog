@@ -69,18 +69,22 @@ https://github.com/minad/affe
 
 Step1. =M-x affe-grep= を実行する
 
+#+ATTR_HTML: :alt Emacs で M-x affe-grep を実行し、ミニバッファに候補が表示されている画面
 [[file:../../static/images/38E7738C-FDAF-448A-9A77-F9C9F8BC5EE1.png]]
 
 Step2. 雑にgrepをかける
 
+#+ATTR_HTML: :alt affe-grep で wgrep を検索し、結果の一覧が表示されている画面
 [[file:../../static/images/867FC3BF-8EA3-445D-A2D6-76010F11AA9E.png]]
 
 Step3. =embark-act= を起動しつつ =embark-export= する
 
+#+ATTR_HTML: :alt embark-act のアクション一覧。embark-export で検索結果を編集用バッファに書き出せる
 [[file:../../static/images/AE662EFE-2D8D-4E3B-A3CB-C06C7D13513B.png]]
 
 Step4. =C-c C-q= でwgrep-modeに入り編集、 =C-x C-s= で保存すると変更される
 
+#+ATTR_HTML: :alt wgrep-mode で検索結果の文字列を書き換え、保存すると元ファイルが変更された画面
 [[file:../../static/images/2FB49852-E12D-4F3B-87B8-72189BB6409F.png]]
 
 * 得られた結果・所感

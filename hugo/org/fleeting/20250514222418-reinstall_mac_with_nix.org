@@ -82,6 +82,7 @@ sonoma 15.5ではなぜかできなかったので次の手順で行った。（
 4. ABCを消す
 5. 日本語ローマ字を消す
 
+#+ATTR_HTML: :alt macOS のキーボード設定の入力ソース一覧。AquaSKK のひらかなと ASCII だけを残している
 [[file:../../static/images/7DFF4EC0-8C18-44F1-93B4-73B770624715.png]]
 
 *** 5.3. アプリ周り

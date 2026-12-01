@@ -40,6 +40,7 @@
 
 https://docs.google.com/spreadsheets/d/13xlbYMcAHZ_7I0vcUYEmQ4fnoPiOXdbbdrOmfoaerHA/edit?gid=551108005#gid=551108005
 
+#+ATTR_HTML: :alt 宿泊費の清算シート。メンバーの役割ごとの負担割合から各自の支払い金額と支払い済みを管理している
 [[file:../../static/images/A07647FD-EDD8-42C4-9665-E8DAD086833E.png]]
 
 * 得られた結果・所感

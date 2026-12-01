@@ -57,6 +57,7 @@ Chatで普段使ってる人しか知らなさそうなことを質問しまく�
 
 [[https://github.com/AsyncFuncAI/deepwiki-open/][AsyncFuncAI/deepwiki-open]] をLocal立ち上げて動かしてみる。
 
+#+ATTR_HTML: :alt DeepWiki-Open のトップ画面。リポジトリの URL を入力して Wiki を生成できる
 [[file:../../static/images/912E7F43-2598-4390-B7CA-9D560EFF82F9.png]]
 
 記事公開日現在、DeepWikiで生成されたものとdeepwiki-openが生成したものを見比べてみた。
@@ -65,6 +66,7 @@ DeepWikiには多少劣るが、かなりのクオリティで出力されるよ
 - https://deepwiki.com/asyncfuncai/deepwiki-open
 - https://gist.github.com/takeokunn/4579d4e3390ddfd862f1fbbc3eb1a940
 
+#+ATTR_HTML: :alt DeepWiki-Open が生成した Wiki ページ。概要、特徴、仕組みが日本語で整理されている
 [[file:../../static/images/6432A8D0-34A8-487A-AD44-D08D18ECEC93.png]]
 
 deepwiki-openにもチャット機能があるが、こちらも十分に機能してくれていることを確認した。

@@ -177,6 +177,7 @@ https://k9scli.io/topics/skins/
 
 無事反映されてることが確認できた。
 
+#+ATTR_HTML: :alt Dracula テーマが反映された k9s の Pod 一覧画面
 [[file:../../static/images/A2779C41-2BE1-4E65-A2CB-BEFB899DD519.png]]
 
 * 得られた結果・所感

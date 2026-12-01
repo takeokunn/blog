@@ -166,6 +166,7 @@ https://github.com/takeokunn/blog/tree/devto
 
 無事テスト記事の投稿ができた。
 
+#+ATTR_HTML: :alt DEV Community にテスト記事を投稿し、記事が表示されている画面
 [[file:../../static/images/72A3B776-C01B-40B2-9F93-54A5B7D41530.png]]
 
 * 今後の展開・検討事項

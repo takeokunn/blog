@@ -136,10 +136,12 @@ GitHub Pagesで確認できるようになった。
 
 https://www.takeokunn.org/graph/
 
+#+ATTR_HTML: :alt GitHub Pages で公開した org-roam-ui-lite のグラフ画面。記事どうしのつながりが表示されている
 [[file:../../static/images/A6299E02-E405-40F8-B357-890C10B93105.png]]
 
 CI Workflowが充実してきたが実行速度は3分程度に抑えられている。
 
+#+ATTR_HTML: :alt GitHub Actions の実行結果。CI と各ビルドのジョブが成功し、全体で約3分で完了している
 [[file:../../static/images/5906E4D3-CCAC-4BB6-B733-F0146814FE74.png]]
 
 * 今後の展開・検討事項

@@ -38,6 +38,7 @@
 - NixでTypstをBuildできるようにする
 - GitHub ActionsでBuildしてGitHub Pagesで配信できる
 
+#+ATTR_HTML: :alt 人が git push すると、GitHub Actions が org-mode から typ ファイルを作り、nix build で PDF 化して GitHub Pages に配信する流れの図
 [[file:../../static/images/D91F417B-0FFC-4C67-A814-A267565ADE63.png]]
 
 #+begin_src mermaid :exports none

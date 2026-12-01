@@ -24,10 +24,12 @@ https://www.takeokunn.org/pdf/nix-meetup-3-my-nix-usecase.pdf
 * 試したこと・やったこと
 ** 「オープニングスライド」の場合
 
+#+ATTR_HTML: :alt Typst 自作テーマのオープニングスライド。タイトル、イベント名、発表者名、日付が並んでいる
 [[file:../../static/images/D81466CB-B613-45D1-8A75-4D4FFD3F9DB1.png]]
 
 ** 「Agenda」の場合
 
+#+ATTR_HTML: :alt 自作テーマの Agenda スライド。目次が番号付きで自動生成されている
 [[file:../../static/images/56A9F6DF-679D-4299-AD9A-5FA68F7B16E5.png]]
 
 =#outline= で自動で取得できる。
@@ -41,6 +43,7 @@ https://www.takeokunn.org/pdf/nix-meetup-3-my-nix-usecase.pdf
 #+end_src
 
 
+#+ATTR_HTML: :alt 自作テーマのセクション区切りスライド。new-section で作られた、中央にタイトルを置く見た目
 [[file:../../static/images/27AD5F73-C5C0-46FA-BD3B-69DB46F770EA.png]]
 
 =#new-section= が対象。
@@ -73,6 +76,7 @@ https://www.takeokunn.org/pdf/nix-meetup-3-my-nix-usecase.pdf
 #+end_src
 ** 「ソースコード」の場合
 
+#+ATTR_HTML: :alt 自作テーマのソースコードスライド。devenv の Nix 設定がシンタックスハイライト付きで表示されている
 [[file:../../static/images/5C591DBD-F3EF-46EA-B922-D9E04D18B4EE.png]]
 
 コードは =#sourcecode= でシンタックスハイライトされる。
@@ -98,6 +102,7 @@ https://www.takeokunn.org/pdf/nix-meetup-3-my-nix-usecase.pdf
 #+end_src
 ** 「OGP画像」の場合
 
+#+ATTR_HTML: :alt 自作テーマの OGP 画像スライド。ブログのリポジトリ紹介画像をスライド全体に配置している
 [[file:../../static/images/3EC43E62-8425-4B75-805A-820EF84BE986.png]]
 
 =#place= と =image= 関数だけでよい。
@@ -110,6 +115,7 @@ https://www.takeokunn.org/pdf/nix-meetup-3-my-nix-usecase.pdf
 #+end_src
 ** 「箇条書き」の場合
 
+#+ATTR_HTML: :alt 自作テーマの箇条書きスライド。今後やりたいことが通常の箇条書きで並んでいる
 [[file:../../static/images/B7A532B7-4A07-445A-8C3C-0FF5B227D6FF.png]]
 
 通常とおり箇条書きすればよい。
@@ -129,6 +135,7 @@ https://www.takeokunn.org/pdf/nix-meetup-3-my-nix-usecase.pdf
 #+end_export
 ** 「終わりに」の場合
 
+#+ATTR_HTML: :alt 自作テーマの終わりのスライド。中央に大きな文字でご静聴ありがとうございましたと表示している
 [[file:../../static/images/0D31D178-3B7F-48C3-AD33-204775E11CE9.png]]
 
 中央に大きめの文字を配置するパターン。 =#show: focus= で実現できる。

@@ -26,6 +26,7 @@ fluent-bitは高速なlogging libraryです。
 
 [[https://github.com/fluent/fluent-bit][https://github.com/fluent/fluent-bit]]
 
+#+ATTR_HTML: :alt fluent-bitの処理パイプライン。Input、Parse、Filter、Buffer、Routerを経て複数のOutputへ振り分ける
 [[file:../../static/images/A53EA3D4-B9C5-4885-9E28-A36801B82581.png]]
 
 FluentdはRuby実装で、fluent-bitはC実装です。

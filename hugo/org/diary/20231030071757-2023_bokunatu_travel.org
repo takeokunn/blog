@@ -16,6 +16,7 @@
 ** 経緯
 きっかけは [[https://zenn.dev/neinc_tech/articles/event-with-linkage][他社と合同勉強会をやっている事例]] を見ていた自分が「俺もやりてー」ってツイートしたことでした。(元ツイは[[https://twitter.com/takeokunn/status/1683479288106872838][こちら]])
 
+#+ATTR_HTML: :alt 他社と合同勉強会をやりたいとつぶやいたところ、他社のエンジニアが反応してくれたやり取りのスクリーンショット
 [[file:../../static/images/CBB820AE-94C9-49B3-B0BD-73F4A59223D8.png]]
 
 #+begin_export html
@@ -61,6 +62,7 @@
 
 その後、噂のガンダムSeedっぽいロゴのBarを聖地巡礼してオフィスに向かい、16時ころまで解散になりました。
 
+#+ATTR_HTML: :alt 聖地巡礼で訪れた、ガンダムSEEDに似たロゴのBarの銀色の看板
 [[file:../../static/images/FAD38213-32F8-496E-9719-DAC9B56A49A4.png]]
 
 小田原城のざっくりの方角を教えてもらったので、とりあえず小田原に来たからには小田原城だよなということで行ってきました。
