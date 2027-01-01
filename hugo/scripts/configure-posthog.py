@@ -8,7 +8,7 @@ shutil.copytree("result", "site", copy_function=shutil.copyfile)
 path = pathlib.Path("site/posthog.js")
 try:
     config = json.loads(os.environ.get("BLOG_POSTHOG") or "{}")
-except ValueError:
+except (ValueError, RecursionError):
     config = None
 if (isinstance(config, dict) and set(config) == {"region", "token"}
         and config["region"] in ("us", "eu")
