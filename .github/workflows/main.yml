@@ -94,11 +94,15 @@ jobs:
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
       - name: Build hugo
         run: nix build .?submodules=1#build-hugo
+      - name: Configure article pageviews
+        env:
+          BLOG_POSTHOG: ${{ vars.BLOG_POSTHOG }}
+        run: python3 scripts/configure-posthog.py
       - name: Upload coverage report to artifacts
         uses: actions/upload-artifact@v6
         with:
           name: build-hugo
-          path: ./hugo/result
+          path: ./hugo/site
 
   build-hugo-org-roam-ui-lite:
     runs-on: ubuntu-latest

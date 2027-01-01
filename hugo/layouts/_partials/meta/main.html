@@ -1,0 +1,7 @@
+{{ partial "meta/standard.html" . }}
+{{ partial "ogp.html" . }}
+{{ partial "meta/post.html" . }}
+{{ partial "meta/jsonld.html" . }}
+{{ if and hugo.IsProduction .IsPage (eq .Section "posts") }}
+<script defer src="/posthog.js" data-article="{{ .RelPermalink }}"></script>
+{{ end }}
